@@ -1,151 +1,27 @@
 import { getSite } from "@venuecms/sdk-next";
 import { ThemeProvider } from "next-themes";
-import {
-  Atkinson_Hyperlegible,
-  Courier_Prime,
-  EB_Garamond,
-  Gothic_A1,
-  Hanken_Grotesk,
-  IBM_Plex_Mono,
-  Inter,
-  Jost,
-  Karla,
-  Kosugi_Maru,
-  Open_Sans,
-  Oswald,
-  Schibsted_Grotesk,
-  Work_Sans,
-  Young_Serif,
-} from "next/font/google";
 import { ReactNode } from "react";
 
-const WorkSans = Work_Sans({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const courierPrime = Courier_Prime({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const KosugiMaru = Kosugi_Maru({
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const karla = Karla({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const ebGaramond = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "800"],
-  display: "swap",
-});
-
-const SchibstedGrotesk = Schibsted_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const HankenGrotesk = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const YoungSerif = Young_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-});
-
-const GothicA1 = Gothic_A1({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "600"],
-  display: "swap",
-});
-
-const IBMPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["300", "500"],
-  display: "swap",
-});
-
-const OpenSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["300", "500"],
-  display: "swap",
-});
-
-const AtkinsonHyperlegible = Atkinson_Hyperlegible({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const ThemeFonts = {
-  Work_Sans: WorkSans.style,
-  Atkinson_Hyperlegible: AtkinsonHyperlegible.style,
-  oswald: oswald.style,
-  Courier: courierPrime.style,
-  Kosugi_Maru: KosugiMaru.style,
-  Inter: inter.style,
-  Karla: karla.style,
-  EB_Garamond: ebGaramond.style,
-  Schibsted_Grotesk: SchibstedGrotesk.style,
-  Hanken_Grotesk: HankenGrotesk.style,
-  Young_Serif: YoungSerif.style,
-  Gothic_A1: GothicA1.style,
-  jost: jost.style,
-  IBM_Plex_Mono: IBMPlexMono.style,
-  Open_Sans: OpenSans.style,
-  default: SchibstedGrotesk.style,
-  custom: { fontFamily: "custom" },
-};
-
+// The site's main font is always its uploaded custom font, falling back to the
+// system sans-serif. (The body-text "content" font is bundled locally; see globals.css.)
 export const ThemedBody = async ({ children }: { children: ReactNode }) => {
   const { data: site } = await getSite();
 
   const templateSettings = (site?.settings?.publicSite?.template?.config ??
-    {}) as { themeId: string; fontName: string };
+    {}) as { themeId: string };
 
-  const { themeId = "default", fontName = "default" } = templateSettings;
+  const { themeId = "default" } = templateSettings;
 
   return (
     <ThemeProvider attribute="class" forcedTheme={themeId}>
       <div
         className="flex min-h-screen flex-col"
-        style={
-          ThemeFonts[fontName as keyof typeof ThemeFonts] ?? ThemeFonts.default
-        }
+        style={{
+          fontFamily:
+            'custom, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+        }}
       >
-        {fontName === "custom" && site && (
+        {site && (
           <style>
             {`
               @font-face {
