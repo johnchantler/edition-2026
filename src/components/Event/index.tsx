@@ -27,7 +27,15 @@ import {
 import { formatDateRange } from "../utils";
 import { renderedStyles } from "../utils/styles";
 
-export const Event = ({ event, site }: { event: VenueEvent; site: Site }) => {
+export const Event = ({
+  event,
+  site,
+  subEvents: subEventsProp = [],
+}: {
+  event: VenueEvent;
+  site: Site;
+  subEvents?: VenueEvent[];
+}) => {
   const locale = useLocale();
   const { location, artists, relations } = event;
 
@@ -39,6 +47,9 @@ export const Event = ({ event, site }: { event: VenueEvent; site: Site }) => {
     event.relations?.parents?.[0]?.image ??
     artists?.find((artist) => !!artist.profile?.image)?.profile.image;
   const parentEvent = event.relations?.parents?.[0]?.localizedContent?.[0];
+  const subEvents = [...subEventsProp].sort((a, b) =>
+    (a.startDate ?? "").localeCompare(b.startDate ?? ""),
+  );
 
   return (
     <TwoColumnLayout className="overflow-hidden">
@@ -75,7 +86,7 @@ export const Event = ({ event, site }: { event: VenueEvent; site: Site }) => {
             {location ? <LocationLink location={location} /> : null}
           </div>
           {isCancelled ? (
-            <div className="px-8 pt-12 font-content text-sm text-primary text-rose-400 md:px-32">
+            <div className="px-8 pt-12 font-content text-sm text-error md:px-32">
               This event is cancelled
             </div>
           ) : null}
@@ -94,6 +105,53 @@ export const Event = ({ event, site }: { event: VenueEvent; site: Site }) => {
         {displayImage ? (
           <div className="md:m-auto md:w-2/3 md:pt-12">
             <VenueImage image={displayImage} />
+          </div>
+        ) : null}
+        {subEvents.length ? (
+          <div className="flex flex-col gap-10 pt-12 md:pl-16">
+            {subEvents.map((subEvent) => {
+              const { content: subContent } = getLocalizedContent(
+                subEvent.localizedContent,
+                locale,
+              );
+              const subCancelled = subEvent.publishState === "CANCELLED";
+              return (
+                <div key={subEvent.id} className="flex flex-col">
+                  {subEvent.startDate ? (
+                    <div
+                      className={cn(
+                        "text-primary md:text-nowrap",
+                        subCancelled && "line-through opacity-30",
+                      )}
+                    >
+                      <Link href={`/events/${subEvent.slug}`}>
+                        {formatDateRange({
+                          start: subEvent.startDate,
+                          end: subEvent.endDate ?? subEvent.startDate,
+                          withTime: subEvent.hasTime,
+                          timeZone: site.timeZone!,
+                        })}
+                      </Link>
+                    </div>
+                  ) : null}
+                  <div
+                    className={cn(
+                      "text-balance text-highlight hover:translate-y-0.5 hover:brightness-150",
+                      subCancelled && "line-through opacity-30",
+                    )}
+                  >
+                    <Link href={`/events/${subEvent.slug}`}>
+                      {subContent.title}
+                    </Link>
+                  </div>
+                  {subCancelled ? (
+                    <div className="pt-2 font-content text-base text-error">
+                      Cancelled
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         ) : null}
         {artists.map(({ profile }) => (

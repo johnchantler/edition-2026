@@ -25,7 +25,16 @@ const EventsPage = async ({
     notFound();
   }
 
-  return <Event event={event} site={site} />;
+  // Sub-event references don't include all fields (e.g. hasTime), so fetch them in full
+  const subEvents = (
+    await Promise.all(
+      (event.relations?.children ?? []).map(({ slug }) => getEvent({ slug })),
+    )
+  )
+    .map(({ data }) => data)
+    .filter((subEvent) => !!subEvent);
+
+  return <Event event={event} site={site} subEvents={subEvents} />;
 };
 
 export default EventsPage;
