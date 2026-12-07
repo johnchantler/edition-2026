@@ -2,6 +2,7 @@ import {
   EventsSkeleton,
   FeaturedEventsSkeleton,
   ProductsSkeleton,
+  ProfilesSkeleton,
 } from "@/components/HomePage/LoadingSkeletons";
 
 export default function Loading() {
@@ -10,6 +11,7 @@ export default function Loading() {
       <FeaturedEventsSkeleton />
       <EventsSkeleton />
       <ProductsSkeleton />
+      <ProfilesSkeleton />
     </>
   );
 }

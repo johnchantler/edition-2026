@@ -17,10 +17,10 @@ import {
 } from "../layout";
 import { renderedStyles } from "../utils";
 import { ErrorBoundary } from "../utils/ErrorBoundary";
-import { ProfileEventList } from "./ProfileEventList";
+import { ProfileEventList, ProfileEventListSkeleton } from "./ProfileEventList";
 import {
-  ProfileEventListSkeleton,
   ProfileProductList,
+  ProfileProductListSkeleton,
 } from "./ProfileProductList";
 
 export const Profile = ({ profile }: { profile: VenueProfile }) => {
@@ -47,7 +47,7 @@ export const Profile = ({ profile }: { profile: VenueProfile }) => {
           ) : null}
         </div>
         <ErrorBoundary fallback={null}>
-          <Suspense fallback={<ProfileEventListSkeleton numElements={1} />}>
+          <Suspense fallback={<ProfileProductListSkeleton numElements={1} />}>
             <ProfileProductList
               header={t("recordings")}
               slug={profile.slug}

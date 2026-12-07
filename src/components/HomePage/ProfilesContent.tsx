@@ -14,7 +14,8 @@ export async function ProfilesContent() {
 
   return (
     <section className="py-20">
-      <div className="flex flex-col justify-between gap-0 md:flex-row md:flex-wrap md:gap-x-8">
+      {/* artist-grid: right-hand names flip to the right edge (globals.css) */}
+      <div className="artist-grid grid grid-cols-3 md:grid-cols-6 lg:grid-cols-8">
         {profiles?.records.map((profile) => (
           <ListProfile key={profile.slug} profile={profile} />
         ))}

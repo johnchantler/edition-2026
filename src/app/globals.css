@@ -99,3 +99,34 @@ html.cyan {
 html.darkBlue {
   --highlight: 183, 79%, 25%, 1;
 }
+
+/* Homepage artist grid: names in the right-hand columns start from the right
+   edge and spill leftwards. Column counts match ProfilesContent (3 / md:6 / lg:8). */
+@media (max-width: 767px) {
+  .artist-grid > :nth-child(3n) .artist-name {
+    left: auto;
+    right: 1rem;
+    text-align: right;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .artist-grid > :nth-child(6n + 4) .artist-name,
+  .artist-grid > :nth-child(6n + 5) .artist-name,
+  .artist-grid > :nth-child(6n + 6) .artist-name {
+    left: auto;
+    right: 1rem;
+    text-align: right;
+  }
+}
+
+@media (min-width: 1024px) {
+  .artist-grid > :nth-child(8n + 5) .artist-name,
+  .artist-grid > :nth-child(8n + 6) .artist-name,
+  .artist-grid > :nth-child(8n + 7) .artist-name,
+  .artist-grid > :nth-child(8n + 8) .artist-name {
+    left: auto;
+    right: 1rem;
+    text-align: right;
+  }
+}
