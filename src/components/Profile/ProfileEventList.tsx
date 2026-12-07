@@ -1,7 +1,7 @@
 import { getProfileEvents, getSite } from "@venuecms/sdk-next";
 
 import { EventsList, ListEvent } from "@/components/EventList";
-import { Skeleton } from "@/components/ui/Input/Skeleton";
+import { SkeletonLine } from "@/components/ui/Input/Skeleton";
 
 export const ProfileEventList = async ({
   header,
@@ -39,17 +39,23 @@ export const ProfileEventList = async ({
   ) : null;
 };
 
+// Mirrors ProfileEventList: header, then date + title rows
 export const ProfileEventListSkeleton = ({
   numElements = 2,
 }: {
   numElements?: number;
 }) => {
   return (
-    <div className="flex flex-col gap-6">
-      <Skeleton className="w-1/4" />
+    <div className="flex flex-col gap-0">
+      <div className="pl-8 md:pl-16">
+        <SkeletonLine className="w-[16ch]" />
+      </div>
       <EventsList>
         {Array.from({ length: numElements }).map((_, index) => (
-          <Skeleton key={index} className="h-16 w-[90%]" />
+          <div key={index} className="flex flex-col gap-0 md:flex-row md:gap-4">
+            <SkeletonLine className="w-[7ch]" />
+            <SkeletonLine className={index % 2 ? "w-[13ch]" : "w-[18ch]"} />
+          </div>
         ))}
       </EventsList>
     </div>

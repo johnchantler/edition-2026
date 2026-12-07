@@ -1,48 +1,35 @@
+import { ColumnFull, TwoColumnLayout } from "@/components/layout";
 import {
-  ColumnLeft,
-  ColumnRight,
-  TwoColumnLayout,
-  TwoSubColumnLayout,
-} from "@/components/layout";
-import { Skeleton } from "@/components/ui/Input/Skeleton";
+  Skeleton,
+  SkeletonLine,
+  SkeletonParagraphs,
+} from "@/components/ui/Input/Skeleton";
 
+// Mirrors the Event component: title, date + location, tickets, content, image
 export default function Loading() {
   return (
-    <TwoColumnLayout>
-      <ColumnLeft>
-        <div className="flex flex-col gap-14">
-          <div className="flex flex-col gap-10">
-            <div className="flex flex-col gap-2">
-              <Skeleton className="w-48" />
-              <Skeleton className="h-6 w-64" />
-              <Skeleton className="w-32" />
-            </div>
-            <div className="flex flex-col gap-2">
-              <Skeleton className="h-10" />
-              <Skeleton className="h-10" />
-            </div>
+    <TwoColumnLayout className="overflow-hidden">
+      <ColumnFull>
+        <div>
+          <div className="md:pl-16">
+            <SkeletonLine className="w-[20ch]" />
           </div>
-          <Skeleton className="aspect-video" />
+          <div className="flex flex-col gap-0 md:flex-row md:gap-8 md:pl-16">
+            <SkeletonLine className="w-[16ch]" />
+            <SkeletonLine className="w-[10ch]" />
+          </div>
         </div>
-      </ColumnLeft>
-
-      <ColumnRight className="max-w-4xl">
-        <div className="flex flex-col gap-6 sm:pr-32">
-          <Skeleton />
-          <Skeleton />
-          <Skeleton className="w-3/4" />
-          <Skeleton />
-          <Skeleton className="w-5/6" />
+        <div className="flex flex-wrap gap-8 md:pl-16">
+          <SkeletonLine className="w-[14ch]" />
         </div>
-        <TwoSubColumnLayout>
-          {[1, 2].map((i) => (
-            <div key={i} className="flex flex-col gap-2">
-              <Skeleton className="aspect-square" />
-              <Skeleton className="w-3/4" />
-            </div>
-          ))}
-        </TwoSubColumnLayout>
-      </ColumnRight>
+        <SkeletonParagraphs
+          paragraphs={3}
+          className="max-w-[48rem] md:pl-24 md:pt-6"
+        />
+        <div className="md:m-auto md:w-2/3 md:pt-12">
+          <Skeleton className="aspect-video h-auto" />
+        </div>
+      </ColumnFull>
     </TwoColumnLayout>
   );
 }

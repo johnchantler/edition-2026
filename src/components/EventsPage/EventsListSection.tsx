@@ -1,8 +1,13 @@
 import { Suspense } from "react";
 
-import { EventsList } from "@/components/EventList";
-import { ColumnLeft, ColumnRight, TwoColumnLayout } from "@/components/layout";
-import { Skeleton } from "@/components/ui/Input/Skeleton";
+import { EventsListArtist } from "@/components/EventListArtist";
+import {
+  ColumnFull,
+  ColumnLeft,
+  ColumnRight,
+  TwoColumnLayout,
+} from "@/components/layout";
+import { SkeletonLine } from "@/components/ui/Input/Skeleton";
 import { ErrorBoundary } from "@/components/utils/ErrorBoundary";
 
 import { EventsListContent } from "./EventsListContent";
@@ -20,28 +25,37 @@ function EventsListError() {
   );
 }
 
-function EventsListSkeleton() {
+const EVENT_TITLE_WIDTHS = [
+  "w-[14ch]",
+  "w-[20ch]",
+  "w-[11ch]",
+  "w-[17ch]",
+  "w-[9ch]",
+  "w-[22ch]",
+  "w-[13ch]",
+  "w-[18ch]",
+];
+
+// Mirrors EventsListContent: page title, then date + artists/title rows
+export function EventsListSkeleton() {
   return (
     <TwoColumnLayout>
-      <ColumnLeft className="text-sm text-secondary">
-        <div className="pb-8">
-          <Skeleton className="w-32" />
+      <ColumnFull className="gap-0">
+        <div className="pl-8 md:pl-16">
+          <SkeletonLine className="w-[16ch]" />
         </div>
-      </ColumnLeft>
-      <ColumnRight>
-        <EventsList className="gap-y-12">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="flex flex-col gap-3 pb-8">
-              <Skeleton className="aspect-video w-full sm:w-80" />
-              <div className="flex flex-col gap-1">
-                <Skeleton className="w-32" />
-                <Skeleton className="w-48" />
-                <Skeleton className="w-24" />
-              </div>
+        <EventsListArtist className="gap-y-12">
+          {EVENT_TITLE_WIDTHS.map((width) => (
+            <div
+              key={width}
+              className="flex flex-col gap-0 md:flex-row md:gap-4"
+            >
+              <SkeletonLine className="w-[4ch]" />
+              <SkeletonLine className={width} />
             </div>
           ))}
-        </EventsList>
-      </ColumnRight>
+        </EventsListArtist>
+      </ColumnFull>
     </TwoColumnLayout>
   );
 }
