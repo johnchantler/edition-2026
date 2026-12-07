@@ -42,7 +42,7 @@ export const EventFeatured = ({
 
   return (
     <>
-      <TwoColumnLayout className={cn(className, "hidden")}>
+      <TwoColumnLayout className={cn(className, "hidden md:flex")}>
         <ColumnFull className="gap-0">
           <div className="pl-8 md:pl-16">
             <div className="text-highlight transition-transform hover:translate-y-0.5 hover:brightness-125">

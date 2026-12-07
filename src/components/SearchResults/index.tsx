@@ -17,7 +17,7 @@ import { VenueContext } from "@/lib/utils/VenueProvider";
 
 import { useSearchQuery, useSearchResults } from "../Search/provider";
 import { ColumnLeft, ColumnRight, TwoColumnLayout } from "../layout";
-import { Skeleton } from "../ui/Input/Skeleton";
+import { SkeletonLine } from "../ui/Input/Skeleton";
 import { getExcerpt } from "../utils";
 import { ErrorBoundary } from "../utils/ErrorBoundary";
 
@@ -154,17 +154,33 @@ const ListContainer = ({ children }: { children: ReactNode }) => {
   return <div className="flex flex-col gap-12">{children}</div>;
 };
 
+// Mirrors SearchResults: filter list on the left, title + excerpt results on the right
 export const SearchResultsSkeleton = () => {
   return (
     <TwoColumnLayout>
-      <ColumnLeft></ColumnLeft>
+      <ColumnLeft>
+        <div className="flex flex-col gap-12">
+          <SkeletonLine className="w-[6ch]" />
+          <ul className="flex flex-col gap-7">
+            {["w-[11ch]", "w-[13ch]", "w-[10ch]", "w-[9ch]"].map((width) => (
+              <li key={width}>
+                <SkeletonLine className={width} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </ColumnLeft>
 
       <ColumnRight>
         <ListContainer>
           {Array.from({ length: 5 }).map((_, index) => (
-            <div className="flex flex-col gap-2" key={index}>
-              <Skeleton className="h-4 w-1/3" />
-              <Skeleton className="h-8" />
+            <div className="flex flex-col gap-3" key={index}>
+              <SkeletonLine className="w-1/2" />
+              <div className="pt-6 font-content text-sm">
+                <SkeletonLine className="w-full" />
+                <SkeletonLine className="w-full" />
+                <SkeletonLine className="w-3/5" />
+              </div>
             </div>
           ))}
         </ListContainer>
