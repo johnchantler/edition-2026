@@ -59,10 +59,7 @@ export const EmailSignupForm = ({
       action={formAction}
       className={cn("flex max-w-[72ch] flex-col gap-2", className)}
     >
-      <label
-        htmlFor={inputId}
-        className="font-content text-sm text-secondary"
-      >
+      <label htmlFor={inputId} className="font-content text-sm text-secondary">
         {t("label")}
       </label>
       <div className="flex flex-row gap-4">

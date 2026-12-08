@@ -4,8 +4,8 @@
 
 @layer base {
   @font-face {
-    font-family: 'content';
-    src: url('fonts/content.woff2') format('woff2');
+    font-family: "content";
+    src: url("fonts/content.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -35,12 +35,12 @@ html.default {
   --overlay: 0, 0%, 84%, 0.7;
 
   @media (prefers-color-scheme: dark) {
-  --background: 345, 6%, 13%, 1;
-  --primary: 50, 4%, 96%, 1;
-  --secondary: 50, 4%, 80%, 1;
-  --muted: 50, 2%, 70%, 0.5;
-  --nav: 51, 5%, 100%, 1;
-  --overlay: 345, 6%, 13%, 0.8;
+    --background: 345, 6%, 13%, 1;
+    --primary: 50, 4%, 96%, 1;
+    --secondary: 50, 4%, 80%, 1;
+    --muted: 50, 2%, 70%, 0.5;
+    --nav: 51, 5%, 100%, 1;
+    --overlay: 345, 6%, 13%, 0.8;
   }
 
   @media (prefers-color-scheme: light) {
@@ -68,7 +68,7 @@ html.dark {
   --secondary: 50, 4%, 80%, 1;
   --muted: 50, 2%, 70%, 0.5;
   --nav: 51, 5%, 80%, 1;
-  --overlay: 345, 6%, 13%, 0.8; 
+  --overlay: 345, 6%, 13%, 0.8;
 }
 
 html.light {

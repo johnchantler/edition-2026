@@ -4,25 +4,14 @@
   "properties": {
     "themeID": {
       "type": "string",
-      "enum": [
-        "default",
-        "dark",
-        "light",
-        "hundredK"
-      ],
+      "enum": ["default", "dark", "light", "hundredK"],
       "default": "default",
       "title": "Theme",
       "description": "The default theme switches between dark and light based on user browser preferences"
     },
     "highlight": {
       "type": "string",
-      "enum": [
-        "yellow",
-        "pink",
-        "cyan",
-        "darkBlue",
-        "red"
-      ],
+      "enum": ["yellow", "pink", "cyan", "darkBlue", "red"],
       "default": "yellow",
       "title": "Highlight",
       "description": "Pick a highlight color from the list or get in touch for custom requests."
