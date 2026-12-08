@@ -1,4 +1,5 @@
 import { Params } from "@/types";
+import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { Suspense } from "react";
@@ -64,6 +65,7 @@ const RootLayout = ({
         <Suspense fallback={<Loading />}>
           <LayoutContent params={params}>{children}</LayoutContent>
         </Suspense>
+        <Analytics />
       </body>
     </html>
   );
