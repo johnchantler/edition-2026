@@ -3,6 +3,7 @@ import { Params } from "@/types";
 import { getSite } from "@venuecms/sdk-next";
 
 import { EventsSection } from "@/components/HomePage/EventsSection";
+import { HomeBackground } from "@/components/HomePage/HomeBackground";
 import { FeaturedEventsSection } from "@/components/HomePage/FeaturedEventsSection";
 import { ProductsSection } from "@/components/HomePage/ProductsSection";
 import { ProfilesSection } from "@/components/HomePage/ProfilesSection";
@@ -38,6 +39,7 @@ const Home = async ({ params }: { params: Promise<Params> }) => {
 
   return (
     <>
+      <HomeBackground />
       <FeaturedEventsSection locale={locale} />
       <EventsSection locale={locale} />
       <ProductsSection />
