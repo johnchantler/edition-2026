@@ -48,6 +48,7 @@ export async function ProductsListContent({
               <ListProduct
                 key={product.slug}
                 featured={true}
+                zoomOnHover
                 product={product}
                 site={site}
               />
@@ -57,7 +58,12 @@ export async function ProductsListContent({
       {moreProducts?.length ? (
         <div className="grid grid-cols-1 gap-2 text-lg sm:max-w-full lg:grid-cols-[repeat(3,minmax(1rem,32rem))] xl:grid-cols-[repeat(3,minmax(1rem,32rem))]">
           {moreProducts.map((product) => (
-            <ListProduct key={product.slug} product={product} site={site} />
+            <ListProduct
+              key={product.slug}
+              zoomOnHover
+              product={product}
+              site={site}
+            />
           ))}
         </div>
       ) : null}
