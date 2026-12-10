@@ -88,11 +88,12 @@ export function EventsSkeleton() {
   );
 }
 
-// ProductsContent: two featured products and the "see all" link
+// ProductsContent: three featured products and the "see all" link
 export function ProductsSkeleton() {
   return (
     <section className="py-20">
-      <div className="grid grid-cols-1 gap-8 pb-20 sm:max-w-full sm:grid-cols-2 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 pb-20 sm:max-w-full sm:grid-cols-3">
+        <ListProductSkeleton />
         <ListProductSkeleton />
         <ListProductSkeleton />
       </div>

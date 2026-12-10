@@ -6,7 +6,7 @@ import { ListProduct } from "@/components/ListProduct";
 
 export async function ProductsContent() {
   const [{ data: products }, { data: site }] = await Promise.all([
-    getProducts({ limit: 2 }),
+    getProducts({ limit: 3 }),
     getSite(),
   ]);
 
@@ -17,7 +17,7 @@ export async function ProductsContent() {
 
   return (
     <section className="py-20">
-      <div className="grid grid-cols-1 gap-8 pb-20 sm:max-w-full sm:grid-cols-2 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 pb-20 sm:max-w-full sm:grid-cols-3">
         {topProducts?.length
           ? topProducts.map((product) => (
               <ListProduct

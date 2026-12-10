@@ -34,12 +34,12 @@ export const ListProduct = ({
           <VenueImage image={product.image} aspect="square" />
         </Link>
       </div>
-      <div className="text-balance text-highlight hover:translate-y-0.5">
+      <div className="text-balance font-content text-base text-primary hover:translate-y-0.5">
         <Link href={`/shop/${product.slug}`}>{content.title}</Link>
       </div>
       <div className="flex flex-col md:pl-8">
         {product.author ? (
-          <div className="text-secondary">{product.author}</div>
+          <div className="font-content text-base text-secondary">{product.author}</div>
         ) : null}
       </div>
     </div>
@@ -58,9 +58,9 @@ export const ListProductSkeleton = ({ className }: { className?: string }) => {
       <div className="w-full sm:w-auto sm:max-w-full md:pb-3">
         <Skeleton className="aspect-square h-auto" />
       </div>
-      <SkeletonLine className="w-[16ch]" />
+      <SkeletonLine className="w-[16ch] font-content text-base" />
       <div className="flex flex-col md:pl-8">
-        <SkeletonLine className="w-[11ch]" />
+        <SkeletonLine className="w-[11ch] font-content text-base" />
       </div>
     </div>
   );
