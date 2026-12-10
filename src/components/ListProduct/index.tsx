@@ -34,7 +34,7 @@ export const ListProduct = ({
           <VenueImage image={product.image} aspect="square" />
         </Link>
       </div>
-      <div className="text-balance text-highlight hover:translate-y-0.5 hover:brightness-125">
+      <div className="text-balance text-highlight hover:translate-y-0.5">
         <Link href={`/shop/${product.slug}`}>{content.title}</Link>
       </div>
       <div className="flex flex-col md:pl-8">

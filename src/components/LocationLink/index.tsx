@@ -46,7 +46,7 @@ const LocationDisplay = ({
   const { isDefault, country, city, region } = location;
 
   return (
-    <div className="text-balance hover:brightness-150">
+    <div className="text-balance">
       {locationContent.title}
       {!isDefault ? `${city ? `, ${city}` : ""}` : null}
     </div>

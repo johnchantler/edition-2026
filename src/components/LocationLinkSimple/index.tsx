@@ -48,7 +48,7 @@ export const LocationDisplay = ({
   const { isDefault, country, city, region } = location;
 
   return (
-    <div className="hover:brightness-150 md:text-nowrap">
+    <div className="md:text-nowrap">
       {/*!isDefault ? `${city ? `${city},` : ""}` : null*/}{" "}
       {locationContent.title}
       <span className="inline-block px-2">{icon}</span>

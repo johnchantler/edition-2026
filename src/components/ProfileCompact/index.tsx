@@ -20,8 +20,8 @@ export const ProfileCompact = ({ profile }: { profile: VenueProfile }) => {
   return (
     <>
       <div className="flex flex-col gap-0 md:py-8">
-        <div className="pl-8 text-highlight transition-transform hover:translate-y-0.5 hover:brightness-125 md:pl-16">
-          <Link href={`/artists/${profile.slug}`}>( {content.title} )</Link>
+        <div className="pl-8 text-highlight transition-transform hover:translate-y-0.5 md:pl-16">
+          <Link href={`/artists/${profile.slug}`}>{content.title}</Link>
         </div>
         <VenueContent
           className="flex max-w-[48rem] flex-col gap-6 pr-4 pt-6 md:pl-24"

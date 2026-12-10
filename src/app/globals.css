@@ -51,14 +51,17 @@ html.default {
 }
 
 html.hundredK {
-  --background: 345, 6%, 13%, 1;
-  --primary: 50, 4%, 96%, 1;
-  --secondary: 50, 4%, 80%, 1;
-  --muted: 50, 2%, 70%, 0.5;
-  --nav: 51, 5%, 100%, 1;
+  --background: 44, 9.65%, 55.3%, 1; /* #989282 */
+  --primary: 44, 9.65%, 11%, 1; /* background hue/sat, darkened for WCAG AA (4.5:1) on background and card */
+  /* Text tones share the background's hue/sat; lightness kept low enough
+     to meet WCAG AA (4.5:1) against the background. Muted is opaque because
+     transparency would pull it under that ratio. */
+  --secondary: 44, 9.65%, 14%, 1;
+  --muted: 44, 9.65%, 16%, 1;
+  --nav: 44, 9.65%, 11%, 1;
   --overlay: 345, 6%, 13%, 0.8;
-  --highlight: 115, 100%, 72%, 1;
-  --pink: 341, 100%, 59%, 1;
+  --highlight: 0, 0%, 100%, 1; /* white: 3.1:1 on background, AA for large text only */
+  --pink: 287, 87%, 57%, 1;
   --content: content;
 }
 

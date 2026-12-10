@@ -38,7 +38,7 @@ export async function ProductsContent() {
       ) : null}
       <div className="w-full grid-cols-3">
         <Link
-          className="flex w-full justify-center font-content text-sm text-highlight hover:translate-y-0.5 hover:text-secondary sm:relative sm:flex-row"
+          className="flex w-full justify-center font-content text-sm text-primary hover:translate-y-0.5 hover:text-secondary sm:relative sm:flex-row"
           href="/shop"
         >
           [ see all fönstret releases ]

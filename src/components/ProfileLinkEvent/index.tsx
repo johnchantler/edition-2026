@@ -12,7 +12,7 @@ export const ProfileLinkEvent = ({ profile }: { profile: VenueProfile }) => {
   const { content } = getLocalizedContent(profile?.localizedContent, locale);
 
   return (
-    <div className="flex flex-row items-center gap-2 text-highlight transition-transform duration-300 hover:translate-y-0.5 hover:brightness-125">
+    <div className="flex flex-row items-center gap-2 text-highlight transition-transform duration-300 hover:translate-y-0.5">
       <Link href={`/artists/${profile.slug}`}>{content.title}</Link>
     </div>
   );
