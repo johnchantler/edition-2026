@@ -145,7 +145,7 @@ export const Event = ({
                     </Link>
                   </div>
                   {subCancelled ? (
-                    <div className="pt-2 font-content text-base text-error">
+                    <div className="pt-2 font-content text-sm text-error">
                       Cancelled
                     </div>
                   ) : null}

@@ -48,7 +48,7 @@ export const ListProfile = ({
             next row; alternate tiles sit at different heights so neighbours' names don't collide */}
         <div
           className={cn(
-            "artist-name absolute left-4 z-10 w-max max-w-[200%] text-balance font-content text-base group-odd:top-2 group-even:top-1/2 group-hover:text-primary",
+            "artist-name absolute left-4 z-10 w-max max-w-[200%] text-balance font-content text-sm group-odd:top-2 group-even:top-1/2 group-hover:text-primary",
           )}
         >
           {content.title}

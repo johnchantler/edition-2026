@@ -3,6 +3,7 @@ import { getProducts, getSite } from "@venuecms/sdk-next";
 import { Link } from "@/lib/i18n";
 
 import { ListProduct } from "@/components/ListProduct";
+import { RevealOnView } from "@/components/RevealOnView";
 
 export async function ProductsContent() {
   const [{ data: products }, { data: site }] = await Promise.all([
@@ -17,22 +18,30 @@ export async function ProductsContent() {
 
   return (
     <section className="py-20">
-      <div className="grid grid-cols-1 gap-8 pb-20 sm:max-w-full sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-8 sm:max-w-full sm:grid-cols-3">
         {topProducts?.length
-          ? topProducts.map((product) => (
-              <ListProduct
-                key={product.slug}
-                featured={true}
-                product={product}
-                site={site}
-              />
+          ? topProducts.map((product, i) => (
+              // Slide up into view, staggered across the row
+              <RevealOnView key={product.slug} delay={i * 120}>
+                <ListProduct
+                  featured={true}
+                  zoomOnHover
+                  product={product}
+                  site={site}
+                />
+              </RevealOnView>
             ))
           : "No products found"}
       </div>
       {moreProducts?.length ? (
         <div className="grid grid-cols-2 gap-8 sm:max-w-full lg:grid-cols-[repeat(4,minmax(1rem,32rem))] xl:grid-cols-[repeat(6,minmax(1rem,32rem))]">
           {moreProducts.map((product) => (
-            <ListProduct key={product.slug} product={product} site={site} />
+            <ListProduct
+              key={product.slug}
+              zoomOnHover
+              product={product}
+              site={site}
+            />
           ))}
         </div>
       ) : null}
