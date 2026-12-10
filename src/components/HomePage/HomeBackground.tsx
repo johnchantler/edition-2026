@@ -28,6 +28,10 @@ const BAND_COLORS = [
 
 const STEPS = BAND_COLORS.length - 1; // bands that can still change colour
 
+// Each step fades over this long; longer than a timed step, so consecutive steps
+// overlap and the bands flow rather than tick.
+const FADE_MS = 2 * SWEEP_STEP_MS;
+
 const BAND = 10; // each coloured band is 10 units deep; the centre square is 28 units
 const SIZE = 2 * (BAND_COLORS.length - 1) * BAND + 28;
 
@@ -123,7 +127,12 @@ export const HomeBackground = () => {
           height={SIZE - 2 * i * BAND}
           // Each step shifts every colour one ring outwards; the outermost colour drops
           // off the edge and the centre colour fills in behind.
-          fill={BAND_COLORS[Math.min(i + step, STEPS)]}
+          // Set via style (not the fill attribute) so the CSS transition fades each step.
+          style={{
+            fill: BAND_COLORS[Math.min(i + step, STEPS)],
+            transitionDuration: `${FADE_MS}ms`,
+          }}
+          className="transition-[fill] ease-linear motion-reduce:transition-none"
         />
       ))}
     </svg>
