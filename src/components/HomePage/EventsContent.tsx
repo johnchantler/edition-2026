@@ -53,7 +53,7 @@ export async function EventsContent({ locale }: { locale: string }) {
               <div className="w-full grid-cols-1 gap-12 sm:grid">
                 <span></span>
                 <Link
-                  className="flex w-full items-center gap-2 hover:brightness-125 sm:relative sm:flex-row"
+                  className="flex w-full items-center gap-2 sm:relative sm:flex-row"
                   href="/events"
                 >
                   <ArrowRight className="h-4" />{" "}

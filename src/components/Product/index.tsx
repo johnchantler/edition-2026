@@ -98,7 +98,7 @@ const VariantPrice = ({
   return variant.price > 0 || variant.externalLink ? (
     <div
       key={variant.productType?.type + "price"}
-      className="text-secondary underline underline-offset-8 hover:translate-y-0.5 hover:brightness-125"
+      className="text-secondary underline underline-offset-8 hover:translate-y-0.5"
     >
       {variant.externalLink ? (
         <a

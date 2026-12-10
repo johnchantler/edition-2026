@@ -59,7 +59,7 @@ export const ListProduct = ({
           {" "}
           <Link href={`/shop/${product.slug}`}>{product.author}</Link>
         </div>
-        <div className="text-nowrap text-highlight hover:translate-y-0.5 hover:brightness-125">
+        <div className="text-nowrap text-highlight hover:translate-y-0.5">
           <Link href={`/shop/${product.slug}`}>{content.title}</Link>
         </div>{" "}
         <div>

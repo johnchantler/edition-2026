@@ -88,11 +88,12 @@ export function EventsSkeleton() {
   );
 }
 
-// ProductsContent: two featured products and the "see all" link
+// ProductsContent: three featured products and the "see all" link
 export function ProductsSkeleton() {
   return (
     <section className="py-20">
-      <div className="grid grid-cols-1 gap-8 pb-20 sm:max-w-full sm:grid-cols-2 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 sm:max-w-full sm:grid-cols-3">
+        <ListProductSkeleton />
         <ListProductSkeleton />
         <ListProductSkeleton />
       </div>
@@ -110,7 +111,7 @@ export function ProfilesSkeleton() {
         {Array.from({ length: 24 }).map((_, index) => (
           <div key={index} className="group relative aspect-square">
             <Skeleton className="absolute inset-0 h-auto" />
-            <SkeletonLine className="artist-name absolute left-4 w-3/5 font-content text-base group-odd:top-2 group-even:top-1/2" />
+            <SkeletonLine className="artist-name absolute left-4 w-3/5 font-content text-sm group-odd:top-2 group-even:top-1/2" />
           </div>
         ))}
       </div>

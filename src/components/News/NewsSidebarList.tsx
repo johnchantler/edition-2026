@@ -67,7 +67,7 @@ export const NewsSidebarList = ({
           href={`/news/${item.slug}`}
           className={cn(
             "font-content text-sm hover:translate-y-0.5 hover:text-muted",
-            item.slug === currentSlug ? "text-highlight" : "text-secondary",
+            item.slug === currentSlug ? "text-primary" : "text-secondary",
           )}
         >
           ( {item.title} )

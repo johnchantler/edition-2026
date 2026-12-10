@@ -87,7 +87,7 @@ export const ListEventArtist = ({
 
         <div
           className={cn(
-            "text-highlight hover:brightness-150 md:text-nowrap",
+            "text-highlight md:text-nowrap",
             isCancelled && "line-through opacity-20",
           )}
         >

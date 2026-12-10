@@ -1,9 +1,10 @@
 import { Site } from "@venuecms/sdk-next";
 
-import { Link } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { VenueImage } from "@/components/VenueImage";
+
+import { HomeLink } from "./HomeLink";
 
 export const SiteLogo = ({
   className,
@@ -19,10 +20,10 @@ export const SiteLogo = ({
   ) : null;
 
   return headerImage ? (
-    <Link href="/">{headerImage}</Link>
+    <HomeLink>{headerImage}</HomeLink>
   ) : (
     <h1 className={cn("text-nav", className)}>
-      <Link href="/">{name}</Link>
+      <HomeLink>{name}</HomeLink>
     </h1>
   );
 };

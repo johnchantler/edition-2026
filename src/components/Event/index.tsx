@@ -136,7 +136,7 @@ export const Event = ({
                   ) : null}
                   <div
                     className={cn(
-                      "text-balance text-highlight hover:translate-y-0.5 hover:brightness-150",
+                      "text-balance text-highlight hover:translate-y-0.5",
                       subCancelled && "line-through opacity-30",
                     )}
                   >
@@ -145,7 +145,7 @@ export const Event = ({
                     </Link>
                   </div>
                   {subCancelled ? (
-                    <div className="pt-2 font-content text-base text-error">
+                    <div className="pt-2 font-content text-sm text-error">
                       Cancelled
                     </div>
                   ) : null}
