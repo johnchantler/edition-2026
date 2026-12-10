@@ -133,3 +133,42 @@ html.darkBlue {
     text-align: right;
   }
 }
+
+/* Homepage background bands (HomeBackground): each band's colour comes in as
+   --band-color and, where relative colours are supported, slowly breathes between
+   99% and 100% brightness. Duration is set per band. */
+@property --band-brightness {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes band-breathe {
+  from {
+    --band-brightness: 0.99;
+  }
+  to {
+    --band-brightness: 1;
+  }
+}
+
+.home-band {
+  fill: var(--band-color);
+}
+
+@supports (fill: rgb(from red r g b)) {
+  .home-band {
+    fill: rgb(
+      from var(--band-color) calc(r * var(--band-brightness))
+        calc(g * var(--band-brightness)) calc(b * var(--band-brightness))
+    );
+    animation: band-breathe ease-in-out infinite alternate;
+    animation-duration: var(--band-duration, 0s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-band {
+    animation: none;
+  }
+}

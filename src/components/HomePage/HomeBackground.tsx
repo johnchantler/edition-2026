@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { CSSProperties, useEffect, useState } from "react";
 
 import { SWEEP_EVENT, SWEEP_STEP_MS } from "./backgroundSweep";
 
@@ -31,6 +31,11 @@ const STEPS = BAND_COLORS.length - 1; // bands that can still change colour
 // Each step fades over this long; longer than a timed step, so consecutive steps
 // overlap and the bands flow rather than tick.
 const FADE_MS = 2 * SWEEP_STEP_MS;
+
+// Each band breathes between 99% and 100% brightness (see .home-band in globals.css).
+// The innermost band takes 5s to go one way; each band further out takes 50ms longer,
+// so they start together and slowly drift out of phase.
+const breathDuration = (i: number) => `${5000 + (STEPS - i) * 50}ms`;
 
 const BAND = 10; // each coloured band is 10 units deep; the centre square is 28 units
 const SIZE = 2 * (BAND_COLORS.length - 1) * BAND + 28;
@@ -127,12 +132,17 @@ export const HomeBackground = () => {
           height={SIZE - 2 * i * BAND}
           // Each step shifts every colour one ring outwards; the outermost colour drops
           // off the edge and the centre colour fills in behind.
-          // Set via style (not the fill attribute) so the CSS transition fades each step.
-          style={{
-            fill: BAND_COLORS[Math.min(i + step, STEPS)],
-            transitionDuration: `${FADE_MS}ms`,
-          }}
-          className="transition-[fill] ease-linear motion-reduce:transition-none"
+          // The colour goes in as --band-color; .home-band (globals.css) turns it into
+          // the fill, with the slow brightness breathing applied, and the transition
+          // fades each step.
+          style={
+            {
+              "--band-color": BAND_COLORS[Math.min(i + step, STEPS)],
+              "--band-duration": breathDuration(i),
+              transitionDuration: `${FADE_MS}ms`,
+            } as CSSProperties
+          }
+          className="home-band transition-[fill] ease-linear motion-reduce:transition-none"
         />
       ))}
     </svg>
