@@ -6,9 +6,9 @@ import {
 import { VenueContent } from "@venuecms/sdk-next";
 import { useLocale } from "next-intl";
 
-import { Link } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
+import { SweepLink } from "@/components/HomePage/SweepLink";
 import { VenueImage } from "@/components/VenueImage";
 import { contentHandlers } from "@/components/utils/contentHandlers";
 
@@ -46,11 +46,11 @@ export const EventFeatured = ({
         <ColumnFull className="gap-0">
           <div className="pl-8 md:pl-16">
             <div className="text-highlight transition-transform hover:translate-y-0.5">
-              <Link href={`/events/${event.slug}`}>{content.title}</Link>
+              <SweepLink href={`/events/${event.slug}`}>{content.title}</SweepLink>
             </div>
 
             <div className="flex flex-col gap-0 md:flex-row md:items-center md:gap-4">
-              <Link href={`/events/${event.slug}`}>
+              <SweepLink href={`/events/${event.slug}`}>
                 {formatDateRange({
                   start: event.startDate,
                   end: event.endDate,
@@ -59,7 +59,7 @@ export const EventFeatured = ({
                 })}
 
                 {location ? <LocationDisplay location={location} /> : null}
-              </Link>
+              </SweepLink>
             </div>
 
             {isCancelled ? (
@@ -79,9 +79,9 @@ export const EventFeatured = ({
             />
 
             <div className="md:m-auto md:w-2/3 md:pt-12">
-              <Link href={`/events/${event.slug}`}>
+              <SweepLink href={`/events/${event.slug}`}>
                 <VenueImage image={event.image} />
-              </Link>
+              </SweepLink>
             </div>
             <div className="flex flex-col gap-0 pl-8 md:pl-16">
               {artists.map(({ profile }) => (
@@ -95,24 +95,24 @@ export const EventFeatured = ({
         <div className="flex flex-col gap-0">
           <div>
             <div className="text-primary">
-              <Link href={`/events/${event.slug}`}>
+              <SweepLink href={`/events/${event.slug}`}>
                 {formatDateRange({
                   start: event.startDate,
                   end: event.endDate,
                   withTime: event.hasTime,
                   timeZone: site.timeZone!,
                 })}
-              </Link>
+              </SweepLink>
             </div>
             {location ? <LocationDisplay location={location} /> : null}
           </div>
           <div className="text-highlight hover:translate-y-0.5">
-            <Link href={`/events/${event.slug}`}>{content.title}</Link>
+            <SweepLink href={`/events/${event.slug}`}>{content.title}</SweepLink>
           </div>
           {event.image ? (
-            <Link href={`/events/${event.slug}`}>
+            <SweepLink href={`/events/${event.slug}`}>
               <VenueImage image={event.image} />
-            </Link>
+            </SweepLink>
           ) : null}
           <div className="pt-6">
             <VenueContent
