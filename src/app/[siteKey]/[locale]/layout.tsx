@@ -1,4 +1,5 @@
 import { Params } from "@/types";
+import { getSite } from "@venuecms/sdk-next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { Suspense } from "react";
@@ -48,15 +49,24 @@ const LayoutContent = async ({
   );
 };
 
-const RootLayout = ({
+const RootLayout = async ({
   children,
   params,
 }: Readonly<{
   children: React.ReactNode;
   params: Promise<Params>;
 }>) => {
+  // Put the theme class on <html> in the server render. next-themes only adds it
+  // from a script inside the streamed content, so without this the first paint uses
+  // the unthemed (near-black) background, which iOS Safari keeps for the overscroll
+  // area above the page.
+  await setupSSR({ params });
+  const { data: site } = await getSite();
+  const { themeId = "default" } = (site?.settings?.publicSite?.template?.config ??
+    {}) as { themeId?: string };
+
   return (
-    <html suppressHydrationWarning>
+    <html className={themeId} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
