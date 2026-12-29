@@ -9,7 +9,7 @@ export const TicketList = ({ tickets }: { tickets: Array<TicketOnEvent> }) => {
       {tickets.map((ticket) => {
         const ticketText =
           ticket.price > 0
-            ? formatCurrency(ticket.price, ticket.currency!)
+            ? formatCurrency(ticket.price, ticket.currency)
             : "free entry";
 
         return ticket.externalLink ? (
@@ -37,12 +37,11 @@ export const TicketList = ({ tickets }: { tickets: Array<TicketOnEvent> }) => {
   );
 };
 
-const formatCurrency = (price: number, currency: string) => {
+// Amount, then currency code: "275 SEK" (the page's lowercase styling shows it as
+// "275 sek"), rather than the locale's currency format ("SEK 275")
+const formatCurrency = (price: number, currency?: string | null) => {
   const format = useFormatter();
-  const formattedPrice = format.number(price, {
-    style: "currency",
-    currency: currency,
-  });
+  const amount = format.number(price, { maximumFractionDigits: 2 });
 
-  return formattedPrice.replaceAll(".00", "");
+  return currency ? `${amount} ${currency.toUpperCase()}` : amount;
 };

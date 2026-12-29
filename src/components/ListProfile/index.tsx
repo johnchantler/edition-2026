@@ -1,59 +1,122 @@
-import { Profile, VenueImage, getLocalizedContent } from "@venuecms/sdk-next";
+import {
+  type Event,
+  Profile,
+  type Site,
+  VenueContent,
+  VenueImage,
+  getLocalizedContent,
+} from "@venuecms/sdk-next";
 import { useLocale } from "next-intl";
 
 import { Link } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-// A square grid tile: the artist's image, desaturated under an 80% background wash, with the
-// name on top, allowed to spill past the tile.
+import { LocationDisplay } from "@/components/LocationLinkSimple";
+import { formatDateRange, renderedStyles } from "@/components/utils";
+import { contentHandlers } from "@/components/utils/contentHandlers";
+
+import { ScaleToFill } from "./ScaleToFill";
+
+// Plain paragraphs separated by space, without the indents used elsewhere
+const descriptionStyles = {
+  ...renderedStyles,
+  p: "font-content text-primary text-sm md:text-base",
+};
+
+// One artist: a 16:9 image the full width of the screen, then the name, description
+// and upcoming events. From md up the image starts at a resting size, set in from
+// the left, and grows to full width as it scrolls up the screen (ScaleToFill).
 export const ListProfile = ({
   profile,
+  events = [],
+  site,
   className,
 }: {
   profile: Profile;
+  // The artist's upcoming events, soonest first
+  events?: Event[];
+  site: Site;
   className?: string;
 }) => {
   const locale = useLocale();
 
   const { content } = getLocalizedContent(profile?.localizedContent, locale);
-
+  const href = `/artists/${profile.slug}`;
   return (
-    <div
-      className={cn(
-        "group relative aspect-square odd:text-secondary even:text-primary",
-        className,
-      )}
-    >
-      <Link href={`/artists/${profile.slug}`} className="absolute inset-0">
-        {profile.image ? (
-          <div className="absolute inset-0">
-            <div className="absolute inset-0 grayscale">
+    <article className={className}>
+      {profile.image ? (
+        <ScaleToFill
+          media={
+            <Link href={href} className="relative block w-full overflow-hidden">
               {/* Loading tile shown behind the image until it loads */}
               <div className="absolute inset-0 animate-pulse bg-card" />
-              <VenueImage
-                image={profile.image}
-                aspect="square"
-                props={{
-                  sizes:
-                    "(min-width: 1024px) 12.5vw, (min-width: 768px) 17vw, 33vw",
-                  placeholder: "empty",
-                }}
-              />
-            </div>
-            {/* 80% wash of the page background: looks like the image at 20% opacity, but the image stays solid */}
-            <div className="absolute inset-0 bg-[color-mix(in_srgb,hsla(var(--background))_80%,transparent)]" />
-          </div>
-        ) : null}
-        {/* The name floats above all images and may spill into neighbouring tiles and the
-            next row; alternate tiles sit at different heights so neighbours' names don't collide */}
-        <div
-          className={cn(
-            "artist-name absolute left-4 z-10 w-max max-w-[200%] text-balance font-content text-sm group-odd:top-2 group-even:top-1/2 group-hover:text-primary",
-          )}
+              <div className="relative">
+                <VenueImage
+                  image={profile.image}
+                  aspect="video"
+                  props={{
+                    // Laid out at full screen width (scaled down at rest), so ask for a full-width,
+                    // higher-quality file (85 is allowed in next.config.ts)
+                    sizes: "100vw",
+                    quality: 85,
+                    placeholder: "empty",
+                  }}
+                />
+              </div>
+            </Link>
+          }
+        />
+      ) : null}
+
+      {/* Three columns below the image: name, description, upcoming events. The
+          description is up to 60ch wide; the other columns share the rest. */}
+      <div className="grid gap-8 pb-16 pt-8 font-content text-sm text-primary md:text-base lg:grid-cols-[minmax(0,18fr)_minmax(0,18fr)_minmax(0,60ch)_minmax(0,7fr)_minmax(0,22fr)_minmax(0,7fr)] lg:gap-0 lg:pb-24 lg:pt-12">
+        <Link
+          href={href}
+          className="hover:text-secondary lg:col-start-2 lg:pr-6"
         >
           {content.title}
-        </div>
+        </Link>
+        <VenueContent
+          className="flex max-w-[60ch] flex-col gap-6 lg:col-start-3"
+          content={content}
+          contentStyles={descriptionStyles}
+          components={contentHandlers}
+        />
+        {events.length ? (
+          <ul className="flex flex-col gap-2 lg:col-start-5">
+            {events.map((event) => (
+              <ArtistEvent key={event.id} event={event} site={site} />
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </article>
+  );
+};
+
+// One upcoming event: the date and the location name on one line, linking to the
+// event page
+const ArtistEvent = ({ event, site }: { event: Event; site: Site }) => {
+  const isCancelled = event.publishState === "CANCELLED";
+
+  return (
+    <li className={cn(isCancelled && "line-through opacity-20")}>
+      <Link
+        href={`/events/${event.slug}`}
+        className="flex gap-3 hover:text-secondary"
+      >
+        <span>
+          {formatDateRange({
+            start: event.startDate,
+            end: event.endDate,
+            withTime: false,
+            template: "d.M",
+            timeZone: site.timeZone!,
+          })}
+        </span>
+        {event.location ? <LocationDisplay location={event.location} /> : null}
       </Link>
-    </div>
+    </li>
   );
 };

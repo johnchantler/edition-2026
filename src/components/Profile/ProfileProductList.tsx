@@ -25,7 +25,7 @@ export const ProfileProductList = async ({
 
   return products?.records.length ? (
     <div className="flex flex-col gap-0">
-      <h2 className="z-50 m-0 py-0 pl-8 text-muted md:pl-16">( {header} )</h2>
+      <h2 className="z-50 m-0 py-0 pl-8 text-muted md:pl-16">{header}</h2>
       <ProductsList>
         {products.records.map((product) => (
           <ListProduct product={product} site={site} />
