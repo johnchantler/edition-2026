@@ -10,6 +10,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { Link } from "@/lib/i18n";
 
+import { RevealOnView } from "@/components/RevealOnView";
 import { formatDateRange } from "@/components/utils";
 
 import { TICKETS_GRID } from "./ticketsGrid";
@@ -73,12 +74,14 @@ export async function TicketsContent() {
 
   return (
     <section className="flex flex-col gap-12 pb-48 pt-20 lg:gap-16">
-      {/* Same type as the navigation: the base font at the page size, nav colour */}
-      <div className={TICKETS_GRID}>
+      {/* Heading and rows each slide up into view the first time they scroll on
+            screen, staggered down the list like the homepage products. Same type
+            as the navigation: the base font at the page size, nav colour. */}
+      <RevealOnView className={TICKETS_GRID}>
         <h2 className="text-nav lg:col-start-2 lg:col-end-4">{t("tickets")}</h2>
-      </div>
+      </RevealOnView>
       <div className="flex flex-col gap-10 font-content text-sm text-primary md:text-base lg:gap-14">
-        {rows.map(({ event, festival, tickets }) => {
+        {rows.map(({ event, festival, tickets }, i) => {
           const { content } = getLocalizedContent(
             event.localizedContent,
             locale,
@@ -86,7 +89,11 @@ export async function TicketsContent() {
           const href = `/events/${event.slug}`;
 
           return (
-            <div key={event.id} className={TICKETS_GRID}>
+            <RevealOnView
+              key={event.id}
+              delay={(i + 1) * 120}
+              className={TICKETS_GRID}
+            >
               <Link href={href} className="hover:text-secondary lg:col-start-2">
                 {festival
                   ? null
@@ -109,7 +116,7 @@ export async function TicketsContent() {
                   <TicketLine key={ticketKey(ticket)} ticket={ticket} />
                 ))}
               </ul>
-            </div>
+            </RevealOnView>
           );
         })}
       </div>
