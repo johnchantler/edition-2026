@@ -104,16 +104,18 @@ export function ProductsSkeleton() {
   );
 }
 
-// ProfilesContent → ListProfile: one large image per artist, set in from the left,
-// then name, description and events below
+// ProfilesContent → ListProfile: a full-width image block per artist (resting size
+// set in from the left from md up), then name, description and events below
 export function ProfilesSkeleton() {
   return (
     <section className="py-20">
       <div className="flex flex-col">
         {Array.from({ length: 2 }).map((_, index) => (
           <div key={index}>
-            <div className="-mx-4 sm:-mx-2 md:mx-0 md:ml-[17%] md:w-[52%]">
-              <Skeleton className="aspect-video h-auto w-full" />
+            {/* Reserves the full-width 16:9 block; from md up the placeholder
+                sits at the image's resting size, set in from the left */}
+            <div className="-mx-4 sm:-mx-2 md:mx-0 md:flex md:h-[56.25vw] md:items-center">
+              <Skeleton className="aspect-video h-auto w-full md:ml-[17%] md:w-[52%]" />
             </div>
             <div className="grid gap-8 pb-16 pt-8 font-content text-sm md:text-base lg:grid-cols-[minmax(0,18fr)_minmax(0,18fr)_minmax(0,60ch)_minmax(0,7fr)_minmax(0,22fr)_minmax(0,7fr)] lg:gap-0 lg:pb-24 lg:pt-12">
               <SkeletonLine className="w-[16ch] lg:col-start-2" />

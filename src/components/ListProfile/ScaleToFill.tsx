@@ -2,51 +2,41 @@
 
 import { ReactNode, useEffect, useRef } from "react";
 
-import { cn } from "@/lib/utils";
-
 // Each frame the image closes this fraction of the gap to where the scroll position
 // says it should be, so it glides rather than jumping with each wheel tick
 const SMOOTHING = 0.2;
 
-// The effect runs from the md breakpoint up; below it the layout is static
+// Resting box, as fractions of the page's content column: set in from the left,
+// about half the column wide
+const REST_LEFT = 0.17;
+const REST_WIDTH = 0.52;
+
+// The effect runs from the md breakpoint up; below it the image is static
 const EFFECT_FROM = "(min-width: 768px)";
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
-// Starts gently but arrives at full size still moving, so the hand-off to normal
-// scrolling doesn't feel like it catches
-const easeIn = (t: number) => 1 - Math.cos((t * Math.PI) / 2);
+const easeInOut = (t: number) => 0.5 - Math.cos(t * Math.PI) / 2;
 
-// Grows the `media` box from where it sits until it covers the whole screen, while
-// the optional `caption` fades out. It starts as it scrolls into view, finishes
-// during a short pin, then scrolls away. It only ever grows: scrolling back up
-// leaves it grown, and once fully grown the pin is removed. Transform only, so
-// nothing is laid out again while scrolling. Small screens and reduced-motion users
-// get the static layout.
-export const ScaleToFill = ({
-  media,
-  caption,
-  className,
-}: {
-  media: ReactNode;
-  caption?: ReactNode;
-  className?: string;
-}) => {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
+// A full-width 16:9 image that grows into place as it scrolls up the screen, with
+// no pinning. Its block always takes the full-size height, so nothing around it
+// moves. From md up the image starts scaled down to a resting box (set in from the
+// left, about half the content column) and grows to full width by the time its
+// centre reaches the middle of the screen. It only ever grows: scrolling back up
+// leaves it full size. Scaling down from full size keeps it sharp. Small screens and
+// reduced-motion users get the full-width image with no effect.
+export const ScaleToFill = ({ media }: { media: ReactNode }) => {
+  const blockRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
-  const captionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const track = trackRef.current;
-    const frameEl = frameRef.current;
+    const block = blockRef.current;
     const mediaEl = mediaRef.current;
-    if (!track || !frameEl || !mediaEl) return;
+    if (!block || !mediaEl) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     let current: number | null = null; // smoothed grow amount, 0 to 1
     let reached = 0; // furthest the image has grown: it never shrinks back
-    let done = false; // fully grown, pin removed, no longer follows the scroll
 
     const update = () => {
       frame = 0;
@@ -54,67 +44,41 @@ export const ScaleToFill = ({
       // Small screens: no effect. Clear anything set while the window was wider.
       if (!window.matchMedia(EFFECT_FROM).matches) {
         mediaEl.style.transform = "";
-        if (captionRef.current) captionRef.current.style.opacity = "";
-        track.style.height = "";
+        mediaEl.style.opacity = "";
         current = null;
         return;
       }
-      if (done) track.style.height = "100vh";
 
-      const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
-      const trackRect = track.getBoundingClientRect();
-      // Growth runs from the track entering the bottom of the screen to the end of
-      // the pin, so most of it happens while the page is still moving and the pin
-      // itself is short
-      const progress = clamp01((vh - trackRect.top) / trackRect.height);
-      reached = done ? 1 : Math.max(reached, easeIn(progress));
-      const target = reached;
+      const rect = block.getBoundingClientRect();
+      // 0 as the block's top enters the bottom of the screen, 1 when its centre
+      // reaches the middle of the screen
+      const progress = clamp01((vh - rect.top) / (vh / 2 + rect.height / 2));
+      reached = Math.max(reached, easeInOut(progress));
       // Jump straight there on first paint and on resize; glide while scrolling
       current =
-        current === null ? target : current + (target - current) * SMOOTHING;
-      if (Math.abs(target - current) < 0.0005) current = target;
+        current === null ? reached : current + (reached - current) * SMOOTHING;
+      if (Math.abs(reached - current) < 0.0005) current = reached;
       else schedule();
       const grow = current;
 
-      if (grow === 1 && !done) finish();
+      // The image is laid out at full size, filling the block; work out the
+      // resting box from the content column (the block's parent)
+      const column = block.parentElement!.getBoundingClientRect();
+      const fullWidth = mediaEl.offsetWidth;
+      const fullHeight = mediaEl.offsetHeight;
+      if (!fullWidth || !fullHeight) return;
+      const restScale = (column.width * REST_WIDTH) / fullWidth;
+      const restX = column.left + column.width * REST_LEFT - rect.left;
+      const restY = (fullHeight * (1 - restScale)) / 2;
 
-      // Untransformed box of the media in the viewport while pinned: the sticky
-      // frame (its offsetParent) then sits at the top. Using the pinned position
-      // throughout lets the grown image scroll away with the page once unpinned.
-      const w = mediaEl.offsetWidth;
-      const h = mediaEl.offsetHeight;
-      if (!w || !h) return;
-      const left = frameEl.getBoundingClientRect().left + mediaEl.offsetLeft;
-      const top = mediaEl.offsetTop;
-
-      // Final size: covering the screen (the sticky frame clips any overflow)
-      const scale = Math.max(vw / w, vh / h);
-      const dx = vw / 2 - (left + w / 2);
-      const dy = vh / 2 - (top + h / 2);
-
-      // 2D transform and no will-change: the browser then redraws the image at its
-      // current size instead of stretching a bitmap of the small one
-      mediaEl.style.transform = `translate(${dx * grow}px, ${dy * grow}px) scale(${1 + (scale - 1) * grow})`;
-      if (captionRef.current) {
-        captionRef.current.style.opacity = String(1 - clamp01(grow * 2));
-      }
+      const scale = restScale + (1 - restScale) * grow;
+      mediaEl.style.transform = `translate(${restX * (1 - grow)}px, ${restY * (1 - grow)}px) scale(${scale})`;
+      mediaEl.style.opacity = "1";
     };
 
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    // Once fully grown it stays that size, so the pinned stretch would only leave
-    // a gap above the text when scrolling back up: drop it to one screen, scrolling
-    // by the same amount so nothing on screen moves, and stop following the scroll.
-    const finish = () => {
-      done = true;
-      window.removeEventListener("scroll", schedule);
-      const before = frameEl.getBoundingClientRect().top;
-      track.style.height = "100vh";
-      const after = frameEl.getBoundingClientRect().top;
-      if (after !== before) window.scrollBy(0, after - before);
     };
 
     const onResize = () => {
@@ -133,25 +97,15 @@ export const ScaleToFill = ({
   }, []);
 
   return (
-    // The track's height beyond one screen is how long the artist stays pinned; the
-    // sticky frame is one screen tall and clips the grown image top and bottom
-    // (html clips the sides)
-    <div
-      ref={trackRef}
-      className="relative md:h-[160vh] md:motion-reduce:h-auto"
-    >
+    // Full width of the screen, out through the page margin; html clips the sides
+    <div ref={blockRef} className="relative ml-[calc(50%-50vw)] w-screen">
+      {/* From md up, hidden until the script has placed it at its resting size, so
+          it doesn't flash at full size first (shown as is with reduced motion) */}
       <div
-        ref={frameRef}
-        className="flex flex-col md:sticky md:top-0 md:h-screen md:justify-center md:[overflow-y:clip] md:motion-reduce:static md:motion-reduce:h-auto"
+        ref={mediaRef}
+        className="origin-top-left md:opacity-0 md:motion-reduce:opacity-100"
       >
-        <div className={cn("flex flex-col gap-3", className)}>
-          {/* Raised only where it grows over its surroundings; on small screens it
-              would otherwise paint over the mobile menu */}
-          <div ref={mediaRef} className="relative origin-center md:z-10">
-            {media}
-          </div>
-          {caption ? <div ref={captionRef}>{caption}</div> : null}
-        </div>
+        {media}
       </div>
     </div>
   );
