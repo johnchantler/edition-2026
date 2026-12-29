@@ -15,7 +15,8 @@ const easeIn = (t: number) => 1 - Math.cos((t * Math.PI) / 2);
 
 // Grows the `media` box from where it sits until it covers the whole viewport, while
 // the `caption` fades out: it starts as it scrolls into view, finishes during a short
-// pin, then scrolls away full screen. Transform only, so nothing
+// pin, then scrolls away full screen. It only ever grows: scrolling back up leaves it
+// full screen, and once fully grown the pin is removed. Transform only, so nothing
 // is laid out again while scrolling. Reduced-motion users get the static layout.
 export const ScaleToFill = ({
   media,
@@ -40,6 +41,8 @@ export const ScaleToFill = ({
 
     let frame = 0;
     let current: number | null = null; // smoothed grow amount, 0 to 1
+    let reached = 0; // furthest the image has grown: it never shrinks back
+    let done = false; // fully grown, pin removed, no longer follows the scroll
 
     const update = () => {
       frame = 0;
@@ -50,13 +53,16 @@ export const ScaleToFill = ({
       // the pin, so most of it happens while the page is still moving and the pin
       // itself is short
       const progress = clamp01((vh - trackRect.top) / trackRect.height);
-      const target = easeIn(progress);
+      reached = done ? 1 : Math.max(reached, easeIn(progress));
+      const target = reached;
       // Jump straight there on first paint and on resize; glide while scrolling
       current =
         current === null ? target : current + (target - current) * SMOOTHING;
       if (Math.abs(target - current) < 0.0005) current = target;
       else schedule();
       const grow = current;
+
+      if (grow === 1 && !done) finish();
 
       // Untransformed box of the media in the viewport while pinned: the sticky
       // frame (its offsetParent) then sits at the top. Using the pinned position
@@ -71,7 +77,9 @@ export const ScaleToFill = ({
       const dx = vw / 2 - (left + w / 2);
       const dy = vh / 2 - (top + h / 2);
 
-      mediaEl.style.transform = `translate3d(${dx * grow}px, ${dy * grow}px, 0) scale(${1 + (scale - 1) * grow})`;
+      // 2D transform and no will-change: the browser then redraws the image at its
+      // current size instead of stretching a bitmap of the small one
+      mediaEl.style.transform = `translate(${dx * grow}px, ${dy * grow}px) scale(${1 + (scale - 1) * grow})`;
       if (captionRef.current) {
         captionRef.current.style.opacity = String(1 - clamp01(grow * 2));
       }
@@ -79,6 +87,18 @@ export const ScaleToFill = ({
 
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    // Once fully grown it stays full screen, so the pinned stretch would only leave
+    // a gap above the text when scrolling back up: drop it to one screen, scrolling
+    // by the same amount so nothing on screen moves, and stop following the scroll.
+    const finish = () => {
+      done = true;
+      window.removeEventListener("scroll", schedule);
+      const before = frameEl.getBoundingClientRect().top;
+      track.style.height = "100vh";
+      const after = frameEl.getBoundingClientRect().top;
+      if (after !== before) window.scrollBy(0, after - before);
     };
 
     const onResize = () => {
@@ -105,10 +125,7 @@ export const ScaleToFill = ({
         className="sticky top-0 flex h-screen flex-col justify-center [overflow-y:clip] motion-reduce:static motion-reduce:h-auto"
       >
         <div className={cn("flex flex-col gap-3", className)}>
-          <div
-            ref={mediaRef}
-            className="relative z-10 origin-center will-change-transform"
-          >
+          <div ref={mediaRef} className="relative z-10 origin-center">
             {media}
           </div>
           <div ref={captionRef}>{caption}</div>

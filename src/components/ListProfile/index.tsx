@@ -68,7 +68,10 @@ export const ListProfile = ({
                   image={profile.image}
                   aspect="video"
                   props={{
+                    // Shown full screen once grown, so ask for a full-width,
+                    // higher-quality file (85 is allowed in next.config.ts)
                     sizes: "100vw",
+                    quality: 85,
                     placeholder: "empty",
                   }}
                 />
@@ -94,7 +97,7 @@ export const ListProfile = ({
           components={contentHandlers}
         />
         {events.length ? (
-          <ul className="flex flex-col gap-10 lg:col-start-5">
+          <ul className="flex flex-col gap-2 lg:col-start-5">
             {events.map((event) => (
               <ArtistEvent key={event.id} event={event} site={site} />
             ))}
@@ -105,11 +108,9 @@ export const ListProfile = ({
   );
 };
 
-// One upcoming event: the date, then the title and the location beneath it, all
-// linking to the event page
+// One upcoming event: the date and the location name on one line, linking to the
+// event page
 const ArtistEvent = ({ event, site }: { event: Event; site: Site }) => {
-  const locale = useLocale();
-  const { content } = getLocalizedContent(event.localizedContent, locale);
   const isCancelled = event.publishState === "CANCELLED";
 
   return (
@@ -127,12 +128,7 @@ const ArtistEvent = ({ event, site }: { event: Event; site: Site }) => {
             timeZone: site.timeZone!,
           })}
         </span>
-        <span className="flex flex-col gap-6">
-          <span>{content.title}</span>
-          {event.location ? (
-            <LocationDisplay location={event.location} />
-          ) : null}
-        </span>
+        {event.location ? <LocationDisplay location={event.location} /> : null}
       </Link>
     </li>
   );

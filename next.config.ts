@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   transpilePackages: ["lucide-react", "@venuecms/sdk"],
   images: {
     minimumCacheTTL: 31536000,
+    // 75 is the default; 85 for the homepage artist images, which fill the screen
+    qualities: [75, 85],
     remotePatterns: [
       {
         protocol: "https",
