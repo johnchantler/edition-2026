@@ -102,16 +102,30 @@ export function ProductsSkeleton() {
   );
 }
 
-// ProfilesContent → ListProfile: square tiles with no gaps, names at
-// alternating heights (artist-grid / artist-name flip right-hand names, see globals.css)
+// ProfilesContent → ListProfile: one large image per artist, set in from the left,
+// with the name right-aligned beneath it, then name, description and events below
 export function ProfilesSkeleton() {
   return (
     <section className="py-20">
-      <div className="artist-grid grid grid-cols-3 md:grid-cols-6 lg:grid-cols-8">
-        {Array.from({ length: 24 }).map((_, index) => (
-          <div key={index} className="group relative aspect-square">
-            <Skeleton className="absolute inset-0 h-auto" />
-            <SkeletonLine className="artist-name absolute left-4 w-3/5 font-content text-sm group-odd:top-2 group-even:top-1/2" />
+      <div className="flex flex-col">
+        {Array.from({ length: 2 }).map((_, index) => (
+          <div key={index}>
+            <div className="flex w-full flex-col items-end gap-3 md:ml-[17%] md:w-[52%]">
+              <Skeleton className="aspect-video h-auto w-full" />
+              <SkeletonLine className="w-[16ch] font-content text-sm md:text-base" />
+            </div>
+            <div className="grid gap-8 pb-16 pt-8 font-content text-sm md:text-base lg:grid-cols-[18fr_18fr_28fr_7fr_22fr_7fr] lg:gap-0 lg:pb-24 lg:pt-12">
+              <SkeletonLine className="w-[16ch] lg:col-start-2" />
+              <div className="flex flex-col gap-2 lg:col-start-3">
+                <SkeletonLine className="w-full" />
+                <SkeletonLine className="w-full" />
+                <SkeletonLine className="w-2/3" />
+              </div>
+              <div className="flex flex-col gap-2 lg:col-start-5">
+                <SkeletonLine className="w-full" />
+                <SkeletonLine className="w-1/2" />
+              </div>
+            </div>
           </div>
         ))}
       </div>
