@@ -23,10 +23,10 @@ const descriptionStyles = {
   p: "font-content text-primary text-sm md:text-base",
 };
 
-// One artist: a large 16:9 image, set in from the left on wider screens, with the
-// name right-aligned beneath it. Scrolling pins it and grows the image to fill the
-// screen (ScaleToFill); the name, description and upcoming events follow below the
-// full-screen image.
+// One artist: a large 16:9 image. On small screens a static image edge to edge;
+// from md up set in from the left, and scrolling pins it and grows it to the screen
+// width, at most half the screen tall (ScaleToFill). The name, description and
+// upcoming events follow below.
 export const ListProfile = ({
   profile,
   events = [],
@@ -43,16 +43,9 @@ export const ListProfile = ({
 
   const { content } = getLocalizedContent(profile?.localizedContent, locale);
   const href = `/artists/${profile.slug}`;
-  const restingBox = "w-full md:ml-[17%] md:w-[52%]";
-
-  const caption = (
-    <Link
-      href={href}
-      className="block text-right font-content text-sm text-primary hover:text-secondary md:text-base"
-    >
-      {content.title}
-    </Link>
-  );
+  // Small screens: edge to edge, out through the page margin (px-4, sm:px-2 on the
+  // body). From md: set in from the left.
+  const restingBox = "-mx-4 sm:-mx-2 md:mx-0 md:ml-[17%] md:w-[52%]";
 
   return (
     <article className={className}>
@@ -68,7 +61,7 @@ export const ListProfile = ({
                   image={profile.image}
                   aspect="video"
                   props={{
-                    // Shown full screen once grown, so ask for a full-width,
+                    // Shown at full screen width once grown, so ask for a full-width,
                     // higher-quality file (85 is allowed in next.config.ts)
                     sizes: "100vw",
                     quality: 85,
@@ -78,7 +71,6 @@ export const ListProfile = ({
               </div>
             </Link>
           }
-          caption={caption}
         />
       ) : null}
 

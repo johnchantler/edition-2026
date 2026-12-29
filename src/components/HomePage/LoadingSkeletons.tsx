@@ -105,16 +105,15 @@ export function ProductsSkeleton() {
 }
 
 // ProfilesContent → ListProfile: one large image per artist, set in from the left,
-// with the name right-aligned beneath it, then name, description and events below
+// then name, description and events below
 export function ProfilesSkeleton() {
   return (
     <section className="py-20">
       <div className="flex flex-col">
         {Array.from({ length: 2 }).map((_, index) => (
           <div key={index}>
-            <div className="flex w-full flex-col items-end gap-3 md:ml-[17%] md:w-[52%]">
+            <div className="-mx-4 sm:-mx-2 md:mx-0 md:ml-[17%] md:w-[52%]">
               <Skeleton className="aspect-video h-auto w-full" />
-              <SkeletonLine className="w-[16ch] font-content text-sm md:text-base" />
             </div>
             <div className="grid gap-8 pb-16 pt-8 font-content text-sm md:text-base lg:grid-cols-[18fr_18fr_28fr_7fr_22fr_7fr] lg:gap-0 lg:pb-24 lg:pt-12">
               <SkeletonLine className="w-[16ch] lg:col-start-2" />
