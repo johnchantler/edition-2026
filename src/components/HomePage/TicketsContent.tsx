@@ -20,7 +20,10 @@ import { getUpcomingEvents } from "./upcomingEvents";
 const ticketKey = (ticket: TicketOnEvent) =>
   ticket.externalLink ?? `${ticket.name}|${ticket.price}|${ticket.currency}`;
 
+// Tickets you can buy online (the buttons) first, then the rest ("on the door"),
+// each group in the order set in Venue
 const byOrder = (a: TicketOnEvent, b: TicketOnEvent) =>
+  Number(!a.externalLink) - Number(!b.externalLink) ||
   (a.order ?? 0) - (b.order ?? 0);
 
 // Upcoming events and their tickets. Events spanning more than one day (the
@@ -98,7 +101,7 @@ export async function TicketsContent() {
               <Link href={href} className="hover:text-secondary lg:pr-12">
                 {content.title}
               </Link>
-              <ul className="flex flex-col lg:whitespace-nowrap">
+              <ul className="flex flex-col gap-4 lg:whitespace-nowrap">
                 {tickets.map((ticket) => (
                   <TicketLine key={ticketKey(ticket)} ticket={ticket} />
                 ))}
@@ -111,7 +114,8 @@ export async function TicketsContent() {
   );
 }
 
-// "on the door – 150 SEK"; a ticket bought online links out: "buy advance tickets ~ 100 SEK"
+// "150 SEK on the door"; a ticket bought online is an outlined button linking
+// out: "buy advance tickets ~ 100 SEK"
 const TicketLine = ({ ticket }: { ticket: TicketOnEvent }) => {
   const price =
     ticket.price > 0 ? (
@@ -132,13 +136,16 @@ const TicketLine = ({ ticket }: { ticket: TicketOnEvent }) => {
           href={ticket.externalLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-secondary"
+          // Outlined button. On wide screens, negative margins equal to the
+          // padding keep its text lined up with plain ticket lines and with the
+          // event beside it; on small screens it sits inside the page margin.
+          className="inline-block border border-current px-4 py-2 transition-colors hover:bg-primary hover:text-background lg:-mx-4 lg:-my-2"
         >
           buy {ticket.name} ~ {price}
         </a>
       ) : (
         <>
-          {ticket.name} – {price}
+          {price} {ticket.name}
         </>
       )}
     </li>
