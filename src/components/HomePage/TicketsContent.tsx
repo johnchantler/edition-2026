@@ -101,7 +101,10 @@ export async function TicketsContent() {
               <Link href={href} className="hover:text-secondary lg:pr-12">
                 {content.title}
               </Link>
-              <ul className="flex flex-col gap-4 lg:whitespace-nowrap">
+              {/* Small screens: the row gap plus mt-2 matches the gap-4 between
+                  ticket lines, so a button sits as far below the title as the
+                  next line sits below it */}
+              <ul className="mt-2 flex flex-col gap-4 lg:mt-0 lg:whitespace-nowrap">
                 {tickets.map((ticket) => (
                   <TicketLine key={ticketKey(ticket)} ticket={ticket} />
                 ))}
