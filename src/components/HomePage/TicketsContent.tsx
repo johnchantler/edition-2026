@@ -124,7 +124,7 @@ export async function TicketsContent() {
   );
 }
 
-// "150 SEK on the door"; a ticket bought online is an outlined button linking
+// "150 SEK on the door"; a ticket bought online is a filled button linking
 // out: "buy advance tickets ~ 100 SEK"
 const TicketLine = ({ ticket }: { ticket: TicketOnEvent }) => {
   const price =
@@ -146,10 +146,11 @@ const TicketLine = ({ ticket }: { ticket: TicketOnEvent }) => {
           href={ticket.externalLink}
           target="_blank"
           rel="noopener noreferrer"
-          // Outlined button. On wide screens, negative margins equal to the
-          // padding keep its text lined up with plain ticket lines and with the
-          // event beside it; on small screens it sits inside the page margin.
-          className="inline-block border border-current px-4 py-2 transition-colors hover:bg-primary hover:text-background lg:-mx-4 lg:-my-2"
+          // Filled button, outlined on hover. On wide screens, negative margins
+          // equal to the padding keep its text lined up with plain ticket lines
+          // and with the event beside it; on small screens it sits inside the
+          // page margin.
+          className="inline-block border border-primary bg-primary px-4 py-2 text-background transition-colors hover:bg-transparent hover:text-primary lg:-mx-4 lg:-my-2"
         >
           buy {ticket.name} ~ {price}
         </a>
