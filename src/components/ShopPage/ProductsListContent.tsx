@@ -42,7 +42,7 @@ export async function ProductsListContent({
 
   return (
     <section className="py-20">
-      <div className="grid gap-2 pb-20 sm:max-w-full lg:grid-cols-2 xl:grid-cols-2">
+      <div className="grid gap-2 pb-20 sm:max-w-full lg:grid-cols-3">
         {topProducts?.length
           ? topProducts.map((product) => (
               <ListProduct

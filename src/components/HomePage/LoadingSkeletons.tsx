@@ -7,6 +7,8 @@ import {
   SkeletonParagraphs,
 } from "@/components/ui/Input/Skeleton";
 
+import { TICKETS_GRID } from "./ticketsGrid";
+
 // Each skeleton mirrors the layout of its *Content component.
 
 // FeaturedEventsContent → EventFeatured (one event)
@@ -102,16 +104,54 @@ export function ProductsSkeleton() {
   );
 }
 
-// ProfilesContent → ListProfile: square tiles with no gaps, names at
-// alternating heights (artist-grid / artist-name flip right-hand names, see globals.css)
+// ProfilesContent → ListProfile: a full-width image block per artist (resting size
+// set in from the left from md up), then name, description and events below
 export function ProfilesSkeleton() {
   return (
     <section className="py-20">
-      <div className="artist-grid grid grid-cols-3 md:grid-cols-6 lg:grid-cols-8">
-        {Array.from({ length: 24 }).map((_, index) => (
-          <div key={index} className="group relative aspect-square">
-            <Skeleton className="absolute inset-0 h-auto" />
-            <SkeletonLine className="artist-name absolute left-4 w-3/5 font-content text-sm group-odd:top-2 group-even:top-1/2" />
+      <div className="flex flex-col">
+        {Array.from({ length: 2 }).map((_, index) => (
+          <div key={index}>
+            {/* Reserves the full-width 16:9 block; from md up the placeholder
+                sits at the image's resting size, set in from the left */}
+            <div className="-mx-4 sm:-mx-2 md:mx-0 md:flex md:h-[56.25vw] md:items-center">
+              <Skeleton className="aspect-video h-auto w-full md:ml-[17%] md:w-[52%]" />
+            </div>
+            <div className="grid gap-8 pb-16 pt-8 font-content text-sm md:text-base lg:grid-cols-[minmax(0,18fr)_minmax(0,18fr)_minmax(0,60ch)_minmax(0,7fr)_minmax(0,22fr)_minmax(0,7fr)] lg:gap-0 lg:pb-24 lg:pt-12">
+              <SkeletonLine className="w-[16ch] lg:col-start-2" />
+              <div className="flex flex-col gap-2 lg:col-start-3">
+                <SkeletonLine className="w-full" />
+                <SkeletonLine className="w-full" />
+                <SkeletonLine className="w-2/3" />
+              </div>
+              <div className="flex flex-col gap-2 lg:col-start-5">
+                <SkeletonLine className="w-full" />
+                <SkeletonLine className="w-1/2" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// TicketsContent: rows of date, event title and ticket lines
+export function TicketsSkeleton() {
+  return (
+    <section
+      id="tickets"
+      className="flex min-h-svh flex-col justify-center py-16 md:pt-[7.5rem]"
+    >
+      <div className="flex flex-col gap-10 font-content text-sm md:text-base lg:gap-14">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div key={index} className={TICKETS_GRID}>
+            <SkeletonLine className="w-[4ch] lg:col-start-2" />
+            <SkeletonLine className="w-2/3" />
+            <div className="flex flex-col gap-2">
+              <SkeletonLine className="w-[20ch]" />
+              <SkeletonLine className="w-[24ch]" />
+            </div>
           </div>
         ))}
       </div>

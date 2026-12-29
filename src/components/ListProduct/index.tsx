@@ -53,15 +53,22 @@ export const ListProduct = ({
           <VenueImage image={product.image} aspect="square" />
         </Link>
       </div>
-      <div className="text-balance font-content text-sm text-primary hover:translate-y-0.5">
+      <div className="font-content text-sm text-primary hover:translate-y-0.5">
         <Link href={`/shop/${product.slug}`}>{content.title}</Link>
+        {/* The space lets the format wrap on its own; without one, the last word
+            of the title and the (unbreakable) format move to the next line together */}
+        {variantTypes.length ? " " : null}
         {variantTypes.length ? (
-          <span className="pl-[5ch] text-secondary opacity-60">{variantTypes.join("/")}</span>
+          <span className="whitespace-nowrap pl-[5ch] text-secondary opacity-60">
+            {variantTypes.join("/")}
+          </span>
         ) : null}
       </div>
       <div className="flex flex-col md:pl-8">
         {product.author ? (
-          <div className="font-content text-sm text-secondary">{product.author}</div>
+          <div className="font-content text-sm text-secondary">
+            {product.author}
+          </div>
         ) : null}
       </div>
     </div>

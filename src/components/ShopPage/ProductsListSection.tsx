@@ -19,8 +19,8 @@ function ProductsListError() {
 export function ProductsListSkeleton() {
   return (
     <section className="py-20">
-      <div className="grid gap-2 pb-20 sm:max-w-full lg:grid-cols-2 xl:grid-cols-2">
-        {[1, 2, 3, 4].map((i) => (
+      <div className="grid gap-2 pb-20 sm:max-w-full lg:grid-cols-3">
+        {[1, 2, 3, 4, 5, 6].map((i) => (
           <ListProductSkeleton key={i} />
         ))}
       </div>

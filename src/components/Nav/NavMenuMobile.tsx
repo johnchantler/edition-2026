@@ -26,7 +26,7 @@ export const NavMenuMobile = ({
 
           <Dialog.Portal>
             <Dialog.Overlay className="fixed left-0 top-0 flex h-screen w-screen overflow-y-auto bg-background">
-              <Dialog.Content className="flex w-full flex-col p-2">
+              <Dialog.Content className="flex w-full flex-col px-4 py-2 sm:px-2">
                 <Dialog.Title className="hidden">Menu</Dialog.Title>
 
                 <header className="flex items-center justify-between pb-6 text-nav">
