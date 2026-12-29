@@ -117,7 +117,7 @@ const ArtistEvent = ({ event, site }: { event: Event; site: Site }) => {
     <li className={cn(isCancelled && "line-through opacity-20")}>
       <Link
         href={`/events/${event.slug}`}
-        className="grid grid-cols-[3.5rem_1fr] hover:text-secondary"
+        className="flex gap-3 hover:text-secondary"
       >
         <span>
           {formatDateRange({
