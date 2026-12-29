@@ -8,10 +8,6 @@ import { cn } from "@/lib/utils";
 // says it should be, so it glides rather than jumping with each wheel tick
 const SMOOTHING = 0.2;
 
-// Grown, the image spans the screen width but is at most this share of the screen
-// height: taller images are trimmed top and bottom
-const MAX_HEIGHT = 0.5;
-
 // The effect runs from the md breakpoint up; below it the layout is static
 const EFFECT_FROM = "(min-width: 768px)";
 
@@ -20,13 +16,12 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 // scrolling doesn't feel like it catches
 const easeIn = (t: number) => 1 - Math.cos((t * Math.PI) / 2);
 
-// Grows the `media` box from where it sits until it spans the screen width, at most
-// half the screen tall (trimmed top and bottom) and resting on the bottom edge,
-// while the optional `caption` fades out.
-// It starts as it scrolls into view, finishes during a short pin, then scrolls away.
-// It only ever grows: scrolling back up leaves it grown, and once fully grown the
-// pin is removed. Transform only, so nothing is laid out again while scrolling.
-// Small screens and reduced-motion users get the static layout.
+// Grows the `media` box from where it sits until it covers the whole screen, while
+// the optional `caption` fades out. It starts as it scrolls into view, finishes
+// during a short pin, then scrolls away. It only ever grows: scrolling back up
+// leaves it grown, and once fully grown the pin is removed. Transform only, so
+// nothing is laid out again while scrolling. Small screens and reduced-motion users
+// get the static layout.
 export const ScaleToFill = ({
   media,
   caption,
@@ -59,7 +54,6 @@ export const ScaleToFill = ({
       // Small screens: no effect. Clear anything set while the window was wider.
       if (!window.matchMedia(EFFECT_FROM).matches) {
         mediaEl.style.transform = "";
-        mediaEl.style.clipPath = "";
         if (captionRef.current) captionRef.current.style.opacity = "";
         track.style.height = "";
         current = null;
@@ -94,26 +88,14 @@ export const ScaleToFill = ({
       const left = frameEl.getBoundingClientRect().left + mediaEl.offsetLeft;
       const top = mediaEl.offsetTop;
 
-      // Final size: the screen width, or tall enough for the height cap if that's
-      // bigger; anything past the cap is clipped off
-      const maxHeight = vh * MAX_HEIGHT;
-      const scale = Math.max(vw / w, maxHeight / h);
+      // Final size: covering the screen (the sticky frame clips any overflow)
+      const scale = Math.max(vw / w, vh / h);
       const dx = vw / 2 - (left + w / 2);
-      // Grown, it sits on the bottom edge of the screen, so once unpinned the text
-      // that follows comes straight after it
-      const finalHeight = Math.min(h * scale, maxHeight);
-      const dy = vh - finalHeight / 2 - (top + h / 2);
-      const currentScale = 1 + (scale - 1) * grow;
-
-      // On screen, the visible height eases from the image's own height to the cap;
-      // the clip is in the image's unscaled units, so divide by the current scale
-      const visible = Math.min(h * currentScale, h + (maxHeight - h) * grow);
-      const inset = Math.max(0, (h - visible / currentScale) / 2);
+      const dy = vh / 2 - (top + h / 2);
 
       // 2D transform and no will-change: the browser then redraws the image at its
       // current size instead of stretching a bitmap of the small one
-      mediaEl.style.transform = `translate(${dx * grow}px, ${dy * grow}px) scale(${currentScale})`;
-      mediaEl.style.clipPath = inset ? `inset(${inset}px 0)` : "";
+      mediaEl.style.transform = `translate(${dx * grow}px, ${dy * grow}px) scale(${1 + (scale - 1) * grow})`;
       if (captionRef.current) {
         captionRef.current.style.opacity = String(1 - clamp01(grow * 2));
       }
@@ -151,8 +133,9 @@ export const ScaleToFill = ({
   }, []);
 
   return (
-    // The track's height beyond one screen is how long the artist stays pinned; the sticky frame is one
-    // screen tall and clips the grown image top and bottom (html clips the sides)
+    // The track's height beyond one screen is how long the artist stays pinned; the
+    // sticky frame is one screen tall and clips the grown image top and bottom
+    // (html clips the sides)
     <div
       ref={trackRef}
       className="relative md:h-[160vh] md:motion-reduce:h-auto"
@@ -162,7 +145,9 @@ export const ScaleToFill = ({
         className="flex flex-col md:sticky md:top-0 md:h-screen md:justify-center md:[overflow-y:clip] md:motion-reduce:static md:motion-reduce:h-auto"
       >
         <div className={cn("flex flex-col gap-3", className)}>
-          <div ref={mediaRef} className="relative z-10 origin-center">
+          {/* Raised only where it grows over its surroundings; on small screens it
+              would otherwise paint over the mobile menu */}
+          <div ref={mediaRef} className="relative origin-center md:z-10">
             {media}
           </div>
           {caption ? <div ref={captionRef}>{caption}</div> : null}

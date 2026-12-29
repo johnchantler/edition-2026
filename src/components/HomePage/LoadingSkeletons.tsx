@@ -115,7 +115,7 @@ export function ProfilesSkeleton() {
             <div className="-mx-4 sm:-mx-2 md:mx-0 md:ml-[17%] md:w-[52%]">
               <Skeleton className="aspect-video h-auto w-full" />
             </div>
-            <div className="grid gap-8 pb-16 pt-8 font-content text-sm md:text-base lg:grid-cols-[18fr_18fr_28fr_7fr_22fr_7fr] lg:gap-0 lg:pb-24 lg:pt-12">
+            <div className="grid gap-8 pb-16 pt-8 font-content text-sm md:text-base lg:grid-cols-[minmax(0,18fr)_minmax(0,18fr)_minmax(0,60ch)_minmax(0,7fr)_minmax(0,22fr)_minmax(0,7fr)] lg:gap-0 lg:pb-24 lg:pt-12">
               <SkeletonLine className="w-[16ch] lg:col-start-2" />
               <div className="flex flex-col gap-2 lg:col-start-3">
                 <SkeletonLine className="w-full" />

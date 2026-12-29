@@ -24,9 +24,8 @@ const descriptionStyles = {
 };
 
 // One artist: a large 16:9 image. On small screens a static image edge to edge;
-// from md up set in from the left, and scrolling pins it and grows it to the screen
-// width, at most half the screen tall (ScaleToFill). The name, description and
-// upcoming events follow below.
+// from md up set in from the left, and scrolling pins it and grows it to fill the
+// screen (ScaleToFill). The name, description and upcoming events follow below.
 export const ListProfile = ({
   profile,
   events = [],
@@ -61,7 +60,7 @@ export const ListProfile = ({
                   image={profile.image}
                   aspect="video"
                   props={{
-                    // Shown at full screen width once grown, so ask for a full-width,
+                    // Shown full screen once grown, so ask for a full-width,
                     // higher-quality file (85 is allowed in next.config.ts)
                     sizes: "100vw",
                     quality: 85,
@@ -74,8 +73,9 @@ export const ListProfile = ({
         />
       ) : null}
 
-      {/* Three columns below the image: name, description, upcoming events */}
-      <div className="grid gap-8 pb-16 pt-8 font-content text-sm text-primary md:text-base lg:grid-cols-[18fr_18fr_28fr_7fr_22fr_7fr] lg:gap-0 lg:pb-24 lg:pt-12">
+      {/* Three columns below the image: name, description, upcoming events. The
+          description is up to 60ch wide; the other columns share the rest. */}
+      <div className="grid gap-8 pb-16 pt-8 font-content text-sm text-primary md:text-base lg:grid-cols-[minmax(0,18fr)_minmax(0,18fr)_minmax(0,60ch)_minmax(0,7fr)_minmax(0,22fr)_minmax(0,7fr)] lg:gap-0 lg:pb-24 lg:pt-12">
         <Link
           href={href}
           className="hover:text-secondary lg:col-start-2 lg:pr-6"
@@ -83,7 +83,7 @@ export const ListProfile = ({
           {content.title}
         </Link>
         <VenueContent
-          className="flex flex-col gap-6 lg:col-start-3"
+          className="flex max-w-[60ch] flex-col gap-6 lg:col-start-3"
           content={content}
           contentStyles={descriptionStyles}
           components={contentHandlers}
