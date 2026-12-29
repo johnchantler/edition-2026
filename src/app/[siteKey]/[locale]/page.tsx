@@ -3,10 +3,11 @@ import { Params } from "@/types";
 import { getSite } from "@venuecms/sdk-next";
 
 import { EventsSection } from "@/components/HomePage/EventsSection";
-import { HomeBackground } from "@/components/HomePage/HomeBackground";
 import { FeaturedEventsSection } from "@/components/HomePage/FeaturedEventsSection";
+import { HomeBackground } from "@/components/HomePage/HomeBackground";
 import { ProductsSection } from "@/components/HomePage/ProductsSection";
 import { ProfilesSection } from "@/components/HomePage/ProfilesSection";
+import { TicketsSection } from "@/components/HomePage/TicketsSection";
 import { setupSSR } from "@/components/utils";
 
 export const generateMetadata = async ({
@@ -44,6 +45,7 @@ const Home = async ({ params }: { params: Promise<Params> }) => {
       <EventsSection locale={locale} />
       <ProductsSection />
       <ProfilesSection />
+      <TicketsSection />
     </>
   );
 };

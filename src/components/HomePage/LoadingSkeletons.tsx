@@ -7,6 +7,8 @@ import {
   SkeletonParagraphs,
 } from "@/components/ui/Input/Skeleton";
 
+import { TICKETS_GRID } from "./ticketsGrid";
+
 // Each skeleton mirrors the layout of its *Content component.
 
 // FeaturedEventsContent → EventFeatured (one event)
@@ -125,6 +127,29 @@ export function ProfilesSkeleton() {
                 <SkeletonLine className="w-full" />
                 <SkeletonLine className="w-1/2" />
               </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// TicketsContent: the heading, then rows of date, event title and ticket lines
+export function TicketsSkeleton() {
+  return (
+    <section className="flex flex-col gap-12 pb-48 pt-20 lg:gap-16">
+      <div className={TICKETS_GRID}>
+        <SkeletonLine className="w-[7ch] lg:col-start-2 lg:col-end-4" />
+      </div>
+      <div className="flex flex-col gap-10 font-content text-sm md:text-base lg:gap-14">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div key={index} className={TICKETS_GRID}>
+            <SkeletonLine className="w-[4ch] lg:col-start-2" />
+            <SkeletonLine className="w-2/3" />
+            <div className="flex flex-col gap-2">
+              <SkeletonLine className="w-[20ch]" />
+              <SkeletonLine className="w-[24ch]" />
             </div>
           </div>
         ))}

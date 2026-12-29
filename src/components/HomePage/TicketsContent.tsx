@@ -1,0 +1,146 @@
+import { TZDate } from "@date-fns/tz";
+import {
+  type Event,
+  type TicketOnEvent,
+  getLocalizedContent,
+  getSite,
+} from "@venuecms/sdk-next";
+import { format } from "date-fns";
+import { getLocale, getTranslations } from "next-intl/server";
+
+import { Link } from "@/lib/i18n";
+
+import { formatDateRange } from "@/components/utils";
+
+import { TICKETS_GRID } from "./ticketsGrid";
+import { getUpcomingEvents } from "./upcomingEvents";
+
+// A ticket's identity across events: the festival pass is attached to every event,
+// with the same link
+const ticketKey = (ticket: TicketOnEvent) =>
+  ticket.externalLink ?? `${ticket.name}|${ticket.price}|${ticket.currency}`;
+
+const byOrder = (a: TicketOnEvent, b: TicketOnEvent) =>
+  (a.order ?? 0) - (b.order ?? 0);
+
+// Upcoming events and their tickets. Events spanning more than one day (the
+// festival) come first, without a date, with their tickets (the festival pass);
+// tickets they offer aren't repeated on the single events.
+export async function TicketsContent() {
+  const [events, { data: site }, locale, t] = await Promise.all([
+    getUpcomingEvents(),
+    getSite(),
+    getLocale(),
+    getTranslations("events"),
+  ]);
+
+  if (!site) return null;
+  const timeZone = site.timeZone!;
+
+  const day = (date: string) =>
+    format(new TZDate(date, timeZone), "yyyy-MM-dd");
+  const withTickets = events.filter(
+    (event) => event.publishState !== "CANCELLED" && event.tickets?.length,
+  );
+  const festivals = withTickets.filter(
+    (event) => day(event.startDate) !== day(event.endDate),
+  );
+  const festivalTickets = new Set(
+    festivals.flatMap((event) => event.tickets!.map(ticketKey)),
+  );
+
+  const rows = [
+    ...festivals.map((event) => ({
+      event,
+      festival: true,
+      tickets: [...event.tickets!].sort(byOrder),
+    })),
+    ...withTickets
+      .filter((event) => !festivals.includes(event))
+      .map((event) => ({
+        event,
+        festival: false,
+        tickets: event
+          .tickets!.filter((ticket) => !festivalTickets.has(ticketKey(ticket)))
+          .sort(byOrder),
+      })),
+  ].filter(({ tickets }) => tickets.length);
+
+  if (!rows.length) return null;
+
+  return (
+    <section className="flex flex-col gap-12 pb-48 pt-20 lg:gap-16">
+      {/* Same type as the navigation: the base font at the page size, nav colour */}
+      <div className={TICKETS_GRID}>
+        <h2 className="text-nav lg:col-start-2 lg:col-end-4">{t("tickets")}</h2>
+      </div>
+      <div className="flex flex-col gap-10 font-content text-sm text-primary md:text-base lg:gap-14">
+        {rows.map(({ event, festival, tickets }) => {
+          const { content } = getLocalizedContent(
+            event.localizedContent,
+            locale,
+          );
+          const href = `/events/${event.slug}`;
+
+          return (
+            <div key={event.id} className={TICKETS_GRID}>
+              <Link href={href} className="hover:text-secondary lg:col-start-2">
+                {festival
+                  ? null
+                  : formatDateRange({
+                      start: event.startDate,
+                      end: event.endDate,
+                      withTime: false,
+                      template: "d.M",
+                      timeZone,
+                    })}
+              </Link>
+              <Link href={href} className="hover:text-secondary lg:pr-12">
+                {content.title}
+              </Link>
+              <ul className="flex flex-col lg:whitespace-nowrap">
+                {tickets.map((ticket) => (
+                  <TicketLine key={ticketKey(ticket)} ticket={ticket} />
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+// "on the door – 150 SEK"; a ticket bought online links out: "buy advance tickets ~ 100 SEK"
+const TicketLine = ({ ticket }: { ticket: TicketOnEvent }) => {
+  const price =
+    ticket.price > 0 ? (
+      <>
+        {ticket.price}
+        {ticket.currency ? (
+          <span className="normal-case"> {ticket.currency.toUpperCase()}</span>
+        ) : null}
+      </>
+    ) : (
+      "free entry"
+    );
+
+  return (
+    <li>
+      {ticket.externalLink ? (
+        <a
+          href={ticket.externalLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-secondary"
+        >
+          buy {ticket.name} ~ {price}
+        </a>
+      ) : (
+        <>
+          {ticket.name} – {price}
+        </>
+      )}
+    </li>
+  );
+};

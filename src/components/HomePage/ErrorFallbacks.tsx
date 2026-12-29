@@ -24,3 +24,7 @@ export function ProductsError() {
 export function ProfilesError() {
   return null; // Profiles are optional and site-specific, so hide on error
 }
+
+export function TicketsError() {
+  return null; // Ticket links are also on each event page, so hide on error
+}

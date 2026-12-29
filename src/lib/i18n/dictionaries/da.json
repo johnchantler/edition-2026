@@ -6,6 +6,7 @@
   },
   "events": {
     "upcoming_events": "Kommende begivenheder",
+    "tickets": "billetter",
     "past_events": "Tidligere begivenheder",
     "see_all_upcoming_events": "se alle kommende begivenheder",
     "events": "Begivenheder"
