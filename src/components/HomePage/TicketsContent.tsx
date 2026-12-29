@@ -6,7 +6,7 @@ import {
   getSite,
 } from "@venuecms/sdk-next";
 import { format } from "date-fns";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 
 import { Link } from "@/lib/i18n";
 
@@ -31,11 +31,10 @@ const byOrder = (a: TicketOnEvent, b: TicketOnEvent) =>
 // festival) come first, without a date, with their tickets (the festival pass);
 // tickets they offer aren't repeated on the single events.
 export async function TicketsContent() {
-  const [events, { data: site }, locale, t] = await Promise.all([
+  const [events, { data: site }, locale] = await Promise.all([
     getUpcomingEvents(),
     getSite(),
     getLocale(),
-    getTranslations("events"),
   ]);
 
   if (!site) return null;
@@ -73,13 +72,18 @@ export async function TicketsContent() {
   if (!rows.length) return null;
 
   return (
-    <section className="flex flex-col gap-12 pb-48 pt-20 lg:gap-16">
-      {/* Heading and rows each slide up into view the first time they scroll on
-            screen, staggered down the list like the homepage products. Same type
-            as the navigation: the base font at the page size, nav colour. */}
-      <RevealOnView className={TICKETS_GRID}>
-        <h2 className="text-nav lg:col-start-2 lg:col-end-4">{t("tickets")}</h2>
-      </RevealOnView>
+    // The last thing on the page, at least a screen tall: scrolling stops with the
+    // section's top at the top of the screen, never further. The rows are centred,
+    // so the space above and below them is even; from md up the top padding also
+    // clears the sticky navigation (3.5rem), so they centre in the space below it.
+    // Linkable as #tickets (the loading placeholder carries the same id, so a link
+    // lands in the right place while it loads).
+    <section
+      id="tickets"
+      className="flex min-h-svh flex-col justify-center py-16 md:pt-[7.5rem]"
+    >
+      {/* Each row slides up into view the first time it scrolls on screen,
+          staggered down the list like the homepage products */}
       <div className="flex flex-col gap-10 font-content text-sm text-primary md:text-base lg:gap-14">
         {rows.map(({ event, festival, tickets }, i) => {
           const { content } = getLocalizedContent(
@@ -91,7 +95,7 @@ export async function TicketsContent() {
           return (
             <RevealOnView
               key={event.id}
-              delay={(i + 1) * 120}
+              delay={i * 120}
               className={TICKETS_GRID}
             >
               <Link href={href} className="hover:text-secondary lg:col-start-2">

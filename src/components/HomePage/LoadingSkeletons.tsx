@@ -136,13 +136,13 @@ export function ProfilesSkeleton() {
   );
 }
 
-// TicketsContent: the heading, then rows of date, event title and ticket lines
+// TicketsContent: rows of date, event title and ticket lines
 export function TicketsSkeleton() {
   return (
-    <section className="flex flex-col gap-12 pb-48 pt-20 lg:gap-16">
-      <div className={TICKETS_GRID}>
-        <SkeletonLine className="w-[7ch] lg:col-start-2 lg:col-end-4" />
-      </div>
+    <section
+      id="tickets"
+      className="flex min-h-svh flex-col justify-center py-16 md:pt-[7.5rem]"
+    >
       <div className="flex flex-col gap-10 font-content text-sm md:text-base lg:gap-14">
         {Array.from({ length: 3 }).map((_, index) => (
           <div key={index} className={TICKETS_GRID}>
